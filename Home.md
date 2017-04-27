@@ -16,7 +16,7 @@ Evergreen browsers. For desktop that's Edge, Firefox, Chrome, and Safari. For mo
 
 ## Supported screen sizes
 
-We are building Hollowverse with a mobile-only approach and we don't support any breakpoints for larger screens. Please use the iPhone 6 Preset in Chrome Developer Tools as a reference for development and in discussions regarding the layout/design of the application.
+We are building Hollowverse with a mobile-only approach and we don't support any breakpoints for larger screens. Please use the iPhone 6 Preset in Chrome Developer Tools as a reference for development and discussions regarding the layout/design of the application.
 
 ## Naming things
 
