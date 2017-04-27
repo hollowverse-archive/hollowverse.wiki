@@ -26,7 +26,7 @@ Use [Title Case](http://stickycontent.com/blog/are-you-team-title-case-or-team-s
 
 ### Naming technical items
 
-Use camelCase for all technical items such as variable names, folder names, constants, etc. For URLs use snake-case.
+Use camelCase for all technical items such as variable names, folder names, constants, etc. camelCasing should [apply to acronyms](http://stackoverflow.com/a/27172000), too. For example, `apiEndPoint` is ✅, `APIEndPoint` is ❌. For URLs use snake-case.
 
 ## Guidelines
 
