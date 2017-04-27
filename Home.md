@@ -1,1 +1,56 @@
-Welcome to the hollowverse wiki!
+If you're interested in working and learning more about Hollowverse, this is the document to start with.
+
+## Branching and merging strategy
+
+We follow [GitHub Flow](https://guides.github.com/introduction/flow/). Members of the Hollowverse organization can create and push branches up and open PRs. Others can fork and send PRs.
+
+`master` is a protected branch. Before any PR is merged to it, the PR has to be reviewed by one other person and it has to pass the CI tests. Once a PR is merged to `master`, it is automatically deployed to production.
+
+## Project management
+
+For now we try to leverage GitHub milestones and issues as much as possible. We don't use a kanban board or any other project management tools.
+
+## Supported browsers
+
+Evergreen browsers. For desktop that's Edge, Firefox, Chrome, and Safari. For mobile it's Chrome and Safari.
+
+## Supported screen sizes
+
+Any screen size with `576px` width and higher. We have a mobile-only design without any breakpoints.
+
+## Naming things
+
+### Application UI and documentation
+
+Use [Title Case](http://stickycontent.com/blog/are-you-team-title-case-or-team-sentence-case) for the topmost title, but use [Sentence case](http://stickycontent.com/blog/are-you-team-title-case-or-team-sentence-case) for everything else.
+
+### Naming technical items
+
+Use camelCase for all technical items such as variable names, folder names, constants, etc. For URLs use snake-case.
+
+## Guidelines
+
+### UX guidelines
+
+* Layout should redraw as little as possible as data comes in
+* Follow the advice in [this article](https://goo.gl/1V7aJw)
+* Use optimistic updates wherever possible
+
+### Engineering guidelines
+
+* Use strong static types to mitigate some of the need of unit testing
+* When a runtime bug is discovered, think about how to prevent it with stronger typing
+* Anything that can be executed server-side (such as business logic) should be executed server-side,
+the client-side should be as lightweight as possible
+
+### React guidelines
+
+* Only page-level components may have lifecycle hooks. Other components may not
+* No stateless functional components, for consistency and simplicity's sake
+* Do not use `setState`. All state, including UI state, must be contained in Redux
+
+### JavaScript guidelines
+
+* Don't use JavaScript anywhere, only TypeScript
+* No default exports
+* Follow the [Standard Style](https://github.com/blakeembrey/tslint-config-standard), see [tslint.json](./tslint.json) for more details
