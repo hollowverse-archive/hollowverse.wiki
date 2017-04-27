@@ -54,3 +54,9 @@ the client-side should be as lightweight as possible
 * Don't use JavaScript anywhere, only TypeScript
 * No default exports
 * Follow the [Standard Style](https://github.com/blakeembrey/tslint-config-standard), see [tslint.json](./tslint.json) for more details
+
+## Other questions
+
+If you have other questions or need help with anything, please either open an issue or join our chatroom and feel free to send us private messages.
+
+(Chatroom link will be posted later)
