@@ -1,1 +1,0 @@
-This document is intended to be the initial contact of anyone interested in learning about and working on Hollowverse.
