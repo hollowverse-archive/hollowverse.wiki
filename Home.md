@@ -8,7 +8,7 @@ We follow [GitHub Flow](https://guides.github.com/introduction/flow/). Members o
 
 ## Project management
 
-For now we try to leverage GitHub milestones and issues as much as possible. We don't use a kanban board or any other project management tools.
+For now we try to leverage GitHub milestones and issues as much as possible. We don't use a Kanban board or any other project management tools.
 
 ## Supported browsers
 
@@ -16,7 +16,7 @@ Evergreen browsers. For desktop that's Edge, Firefox, Chrome, and Safari. For mo
 
 ## Supported screen sizes
 
-Any screen size with `576px` width and higher. We have a mobile-only design without any breakpoints.
+We are building Hollowverse with a mobile-only approach and we don't support any breakpoints for larger screens. Please use the iPhone 6 Preset in Chrome Developer Tools as a reference for development and in discussions regarding the layout/design of the application.
 
 ## Naming things
 
