@@ -1,4 +1,4 @@
-If you're interested in working and learning more about Hollowverse, this is the document to start with.
+If you're interested in learning more about Hollowverse, this is the document to start with.
 
 ## Branching and merging strategy
 
