@@ -32,7 +32,7 @@ Contains React [higher order components](https://facebook.github.io/react/docs/h
 
 ##### `client/src/page/`
 
-Contains Hollowverse pages. These are top-level components that are responsible of rendering a Hollowverse page.
+Contains Hollowverse pages. These are top-level components that are responsible for rendering a Hollowverse page.
 
 ##### `client/src/redux/`
 
