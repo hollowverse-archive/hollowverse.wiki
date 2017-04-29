@@ -47,17 +47,18 @@ For URLs use snake-case.
 * Anything that can be executed server-side (such as business logic) should be executed server-side,
 the client-side should be as lightweight as possible
 
+### JavaScript guidelines
+
+* Don't use JavaScript anywhere, only TypeScript
+* No default exports
+* Use async/await instead of Promises
+* Follow the [Standard Style](https://github.com/blakeembrey/tslint-config-standard), see [tslint.json](./tslint.json) for more details
+
 ### React guidelines
 
 * Only page-level components may have lifecycle hooks. Other components may not
 * No stateless functional components, for consistency and simplicity's sake
 * Do not use `setState`. All state, including UI state, must be contained in Redux
-
-### JavaScript guidelines
-
-* Don't use JavaScript anywhere, only TypeScript
-* No default exports
-* Follow the [Standard Style](https://github.com/blakeembrey/tslint-config-standard), see [tslint.json](./tslint.json) for more details
 
 ## Other questions
 
