@@ -20,6 +20,10 @@ We asked for name suggestions on a forum and somebody came up with this name. Th
 
 The goal and the challenge is to ultimately not have any manual human editorial oversight. Content should be fully generated and moderated by the community with the support of the platform. Each and every piece of content should be contributed and voted upon by members of the community. A ranking algorithm will determine how content is sorted and displayed.
 
+# Do you have a source of seed data?
+
+Hollowverse.com has been live for several years and receives more than a million page-views per month. Once we've built the new platform, we'll migrate whatever is suitable from the old Hollowverse to the new one.
+
 # Concepts
 
 Below are some of the main concepts of the platform
