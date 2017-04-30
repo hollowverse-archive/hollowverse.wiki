@@ -128,7 +128,7 @@ For example, an event on Michael Jackson's page would have its unique URL, e.g. 
 
 # Main pages
 
-Currently, there are two main pages: homepage and profile page.
+Currently, there are two main pages: homepage and a notable person's page.
 
 ## Homepage
 
