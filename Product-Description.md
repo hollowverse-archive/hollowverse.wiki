@@ -146,4 +146,4 @@ We may eventually add a Contributor's Page, which would be a Contributor Profile
 
 # Work in progress
 
-This document is still developing. We don't really know what the final Hollowverse is going to look like. We'll try to update this document as our ideas crystalize so that anyone interested can get an understanding of the product by viewing this document. For now, this is what we have :)
+This document is still developing. We don't really know what the final Hollowverse is going to look like. We'll try to update this document as our ideas crystalize so that anyone interested can get an understanding of the product. For now, this is what we have :)
