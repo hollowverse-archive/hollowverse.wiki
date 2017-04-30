@@ -1,44 +1,44 @@
-# Hollowverse Product
+This document gives an overview about the Hollowverse product.
 
-This document gives an overview about the Hollowverse product. It is not intended as the source of truth or a technical spec.
+Note: this document is not intended as the source of truth or a technical spec. It is always a work-in-progress and may be out of date.
 
-## What is Hollowverse?
+# What is Hollowverse?
 
-It's interesting to know what ideas and values are important to famous and influential people. What values are important to someone like Bill Gates? Does he believe a secular, Christian, or Buddhist values? Is he a Republican or a Democrat? Is he an environmentalist, or maybe an animal rights advocate? Is he more of a capitalist or a socialist?
+It's interesting to know what ideas and values are important to famous and influential people. What values are important to someone like Bill Gates? Does he believe in secular, Christian, or Buddhist values? Is he a Republican or a Democrat? Is he an environmentalist, or maybe an animal rights advocate? Is he more of a capitalist or a socialist?
 
 Hollowverse was started to answer these questions.
 
-The goal is to create a platform where users and readers can easily contribute this information about notable people.
+The goal is to create a platform where people can easily contribute this information about notable individuals.
 
-In a way, Hollowverse is like Wikipedia, but it is dedicated to this niche and we want to go deeper into it. We also want to make it easy for anyone to contribute content to Hollowverse.
+In a way, Hollowverse is like Wikipedia, but it is dedicated to this niche and we want to go deeper into it.
 
-## Why is it called Hollowverse?
+# Why is it called Hollowverse?
 
-We asked for name suggestions on a forum and somebody came up with this name. They had an explanation for why this is a suitable name, I think they said something about hollow universe. But we picked the name because we thought it sounded cool.
+We asked for name suggestions on a forum and somebody came up with this name. They had an explanation for why this is a suitable name--I think they said something about hollow universe. But we picked the name because we thought it sounded cool.
 
-## How will content be generated and moderated?
+# How will content be generated and moderated?
 
-The goal and the challenge is to ultimately not have any manual human editorial oversight. Content should be fully generated and moderated by the community with the support of the platform. Each and every piece of content should be contributed and voted upon by members of the Hollowverse community. A ranking algorithm will determine how content is sorted and displayed.
+The goal and the challenge is to ultimately not have any manual human editorial oversight. Content should be fully generated and moderated by the community with the support of the platform. Each and every piece of content should be contributed and voted upon by members of the community. A ranking algorithm will determine how content is sorted and displayed.
 
-## Concepts
+# Concepts
 
-Below are some of the main concepts of the Hollowverse platform
+Below are some of the main concepts of the platform
 
-### User types
+## User types
 
-Currently, there are two user types on Hollowverse: contributor and reader.
+Currently, there are two user types: contributor and reader. We use the term "user" or "users" to refer to all user types.
 
-#### Contributor
-
-Is a person who has an account on Hollowverse. A contributor can add content and edit and delete their own content only.
-
-#### Reader
+### Reader
 
 A reader is a visitor who doesn't have an account. They can read and *vote on* content.
 
-### Notable person's page
+### Contributor
 
-The main attraction of Hollowverse will be the pages of notable persons. A notable person is someone in whose beliefs other people may be interested. It could be an entertainer, a scientist, a business person, a politician, or anybody.
+Is a person who has an account. They have all the privileges of a reader and can add content and edit and delete their own content.
+
+## Notable person's page
+
+The main attraction will be the pages of notable persons. A notable person is someone whose beliefs may be of interest to others. It could be an entertainer, a scientist, a business person, a politician, or anybody.
 
 Each page of a notable person would have some or all of the following items:
 
@@ -85,7 +85,7 @@ Each page of a notable person would have some or all of the following items:
 ││ This shows Michael was blah blah blah...              ││       │                             
 ││                           ┌──────────────────────────┐││       │  Events.                    
 │└───────────────────────────┤Added by: John Fantastico ├┘│       │                             
-│                            └──────────────────────────┘ │       │  These are Events relevant  
+│                            └──────────────────────────┘ │       │  These are events relevant  
 │┌───────────────────────────────────────────────────────┐│       │  to the notable person. They
 ││ ║ Michael was very concerned about the wellbeing of   ││       │  consist of a quote, a      
 ││ ║ every creature                                      ││       │  source, and a brief comment
@@ -100,30 +100,50 @@ Each page of a notable person would have some or all of the following items:
 └┴───────────────────────────────────────────────────────┴┘                                     
 ```
 
-### Labels
+## Labels
 
-Labels are an attempt to categorize notable people on Hollowverse. Labels can be about a notable person's ethnicity, profession, nationality, sexual orientation, political beliefs, or any interesting labels that can be applied to them.
+Labels are an attempt to categorize notable people. Labels can be about a notable person's ethnicity, profession, nationality, sexual orientation, political beliefs, or any interesting labels that can be applied to them.
 
 We do not yet have a concrete criteria for what a label may or may not be.
 
-### Events
+## Events
 
-An Event is anything that happened that is relevant to the notable person's politics, religion, or values. It can be something they said or something an authority said about them. It can be an action they took, like making a donation to a cause or appearing at an event.
+An event is anything that happened that is relevant to the notable person's politics, religion, or values. It can be something they said or something an authority said about them. It can be an action they took, like making a donation to a cause or appearing at rally.
 
 For the event to be posted on Hollowverse, it must be first documented on an external website and then cited as a source on the event.
 
-For the time being, we are thinking that any external web page can be a valid source. It's up to the community to up-vote and down-vote Events.
+For the time being, we are thinking that any external web page can be a valid source. It's up to the community to up-vote and down-vote events.
 
-### Summary
+## Summary
 
-When a Notable Person's page has enough Events, users can add a Summary. A Summary is a couple of very short paragraphs summarizing the person's religion, politics, and values.
+When a Notable Person's page has enough events, contributors can add a summary. A summary is a couple of very short paragraphs summarizing the person's religion, politics, and values.
 
 Anybody can add a summary, and the ranking algorithm determines what summary is displayed on the main page. But there should be a page listing all summaries.
 
-### Items discussion page
+## Items discussion page
 
-Picture, name, Label, Summary, Event, and each item should have its own unique URL with a Facebook comments box dedicated to it. 
+Picture, name, label, summary, event, and each item should have its own unique URL with a Facebook comments box dedicated to it. 
 
-For example, the an Event on Michael Jackson's page would have its unique URL, e.g. `http://hollowverse.com/michael-jackson/event/23894239`, which lists the Event as will as a Facebook comments box below it where readers can discuss the particular Event.
+For example, an event on Michael Jackson's page would have its unique URL, e.g. `http://hollowverse.com/michael-jackson/event/23894239`, which lists the event as will as a Facebook comments box below it where users can discuss the particular event.
 
-**...work in progress...**
+# Main pages
+
+Currently, there are two main pages: homepage and profile page.
+
+## Homepage
+
+The homepage only contains a search box. When the user submits a search we either take the user to the page of the person for whom they searched or we show feedback on the homepage itself.
+
+## Notable Person's page
+
+A notable person's page is, as described above, contains information about the person's politics, religion, and values.
+
+## Other pages
+
+There would need to be a "Create a Notable Person's page" page to allow us to create new pages. We would also need an admin page where we can create UI for administrative tasks.
+
+We may eventually add a Contributor's Page, which would be a Contributor Profile page listing their contributions. It may or may not be public.
+
+# Work in progress
+
+This document is still developing. We don't really know what the final Hollowverse is going to look like. We'll try to update this document as our ideas crystalize so that anyone interested can get an understanding of the product by viewing this document. For now, this is what we have :)
