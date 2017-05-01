@@ -66,4 +66,4 @@ To familiarize yourself more with the project, check out the links on the sideba
 
 ## Other questions
 
-If you have other questions or need help with anything, please either open an issue or join our [chatroom](https://discord.gg/gJpv9A9) and feel free to send us private messages.
+If you have other questions or need help with anything, please either open an issue or join our [chatroom on the Discord network](https://discord.gg/gJpv9A9) and feel free to send us private messages.
