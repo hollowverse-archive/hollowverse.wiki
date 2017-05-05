@@ -38,7 +38,7 @@ Use camelCase for all technical items such as variable names, folder names, cons
 
 For example, `validationApi` is ✅, `validationAPI` is ❌. 
 
-For URLs use snake-case.
+Use snake-case for URLs and repository names.
 
 ## Guidelines
 
