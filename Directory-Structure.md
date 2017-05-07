@@ -8,7 +8,7 @@ Files relevant to the client-side application. It contains a `src` folder and ot
 
 The client-side source code, which includes React components, Redux code, and other vendor-specific code for things like Facebook and Firebase.
 
-Many of its sub-folders contain `tsx` (equivalent of `jsx`) components. Any CSS styles that a `tsx` file needs should be located in the same folder, in a file with the same name but with `scss` extension.
+Many of its sub-folders contain `tsx` (equivalent of `jsx`) components. Any CSS styles that a `tsx` file needs should be located in the same folder, in a file with the same name but with `.styles.ts` extension.
 
 ##### `client/src/app/index.tsx`
 
@@ -18,19 +18,19 @@ This is the entry point of the application. It also includes React Router routes
 
 The `app.tsx` component, which is the top-level wrapper component for all pages in the application.
 
-##### `client/src/component/`
+##### `client/src/components/`
 
 Common React components that can be used across several pages.
 
-##### `client/src/constant/`
+##### `client/src/constants/`
 
 Values such as static JavaScript objects, enums, etc.
 
-##### `client/src/hoc/`
+##### `client/src/hocs/`
 
 React [higher order components](https://facebook.github.io/react/docs/higher-order-components.html).
 
-##### `client/src/page/`
+##### `client/src/pages/`
 
 Hollowverse pages. These are top-level components that are responsible for rendering a Hollowverse page.
 
