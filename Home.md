@@ -38,7 +38,7 @@ Use camelCase for all technical items within source code such as variable names,
 
 For example, `validationApi` is ✅, `validationAPI` is ❌. 
 
-Use snake-case for everything that can be snake-cased, like URLs, repository names, Discord channels, but not folder names.
+Use snake-case for everything that can be snake-cased, like URLs, repository names, and Discord channels, but not folder names.
 
 ## Guidelines
 
