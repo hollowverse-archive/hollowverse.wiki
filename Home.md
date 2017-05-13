@@ -34,11 +34,11 @@ Use [Title Case](http://stickycontent.com/blog/are-you-team-title-case-or-team-s
 
 ### Naming technical items
 
-Use camelCase for all technical items within source code such as variable names, constants, folder names, etc. camelCasing should [apply to acronyms](http://stackoverflow.com/a/27172000), too. 
+Use camelCase for all technical items within source code such as variable names, constants, etc. And use camelCase for folder names. camelCasing should [apply to acronyms](http://stackoverflow.com/a/27172000), too. 
 
 For example, `validationApi` is ✅, `validationAPI` is ❌. 
 
-Use snake-case for URLs and repository names.
+Use snake-case for everything that can be snake-cased, like URLs, repository names, Discord channels, but not folder names.
 
 ## Guidelines
 
