@@ -1,3 +1,5 @@
+This wiki page contains ideas that could make fun side projects that would benefit the Hollowverse project and the open source community.
+
 ## Tool to lint directory and file names, and other file properties
 
 We need a tool that will lint file and directory names to make them adhere to certain rules. There are things like [`eslint-plugin-filenames`](https://github.com/selaux/eslint-plugin-filenames) but that's for only `.js` and `.jsx` files. We need a more general tool.
