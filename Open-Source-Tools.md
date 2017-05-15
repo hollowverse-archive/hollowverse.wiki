@@ -1,6 +1,6 @@
-This wiki page contains ideas for tools that we think could benefit our toolchain and the open source community. The page is divided into "Missing solutions", which is the section for problems that we still haven't found the solutions to, and "Found solutions" which is the section for problems which are no more 😄
+This wiki page contains ideas for tools that we think could benefit our toolchain and the open source community. The page is divided into "Missing solution", which is the section for problems that we still haven't found the solutions to, and "Found solution" which is the section for problems which are no more 😄
 
-# Missing solutions
+# Missing solution
 
 ## Tool to lint directory and file names, and other file properties
 
