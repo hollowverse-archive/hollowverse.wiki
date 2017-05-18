@@ -1,4 +1,4 @@
-This page contains the definitions and acronyms of terms we commonly use on Hollowverse.
+This page contains an alphabetically ordered list of definitions and acronyms of terms we commonly use on Hollowverse.
 
 |Term|Acronym|Meaning|
 |:---:|:---:|:---:|
