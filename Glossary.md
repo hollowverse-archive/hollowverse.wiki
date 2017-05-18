@@ -3,3 +3,4 @@ This page contains the definitions and acronyms of terms we commonly use on Holl
 |Term|Acronym|Meaning|
 |:---:|:---:|:---:|
 |Notable Person|NP|A person who has their own page on Hollowverse|
+|[Release Manager](https://github.com/hollowverse/release-manager)|RM|The proxy server that handles user traffic and Canary releases|
