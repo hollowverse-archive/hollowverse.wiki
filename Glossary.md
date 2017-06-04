@@ -4,6 +4,7 @@ This page contains an alphabetically ordered list of definitions and acronyms of
 |:---:|:---:|:---|
 |Facebook|FB|We use Facebook as our login provider|
 |Firebase|FB|We use Firebase as a backend-as-a-service|
+|[Greenkeeper](https://greenkeeper.io/)|GK|Greenkeeper service|
 |[Cloud Functions](https://firebase.google.com/docs/functions/)|CF|Firebase Cloud Functions|
 |[HollowBot](https://github.com/hollowverse/hollowbot)|HB|Hollowverse ChatOps bot|
 |Notable Person|NP|A person who has their own page on Hollowverse|
