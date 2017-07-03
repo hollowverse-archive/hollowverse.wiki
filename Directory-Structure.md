@@ -56,7 +56,7 @@ Firebase Cloud Functions. They are micro server-side services.
 
 ##### `public/`
 
-`index.html` and other build artifacts, such as `js` and `css` files that can then be served by the web server.
+The build destination for Webpack. It contains `index.html` and other build artifacts, such as `js` and `css` files that can then be served by the web server.
 
 ##### `scripts/`
 
