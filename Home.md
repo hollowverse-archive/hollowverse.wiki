@@ -57,10 +57,12 @@ the client-side should be as lightweight as possible
 
 ### JavaScript guidelines
 
-* Don't use JavaScript anywhere, only TypeScript
+* For actual app code, doon't use JavaScript anywhere, only TypeScript. JavaScript may be used to write configuration files for developement tools like Webpack if type definitions for these files are not available/correct or if that tool or another tool is designed to consume configuration files written in JavaScript files.
 * No default exports
 * Use async/await instead of Promises
-* Follow the [Standard Style](https://github.com/blakeembrey/tslint-config-standard), see [tslint.json](./tslint.json) for more details
+* `prettier` is used to automatically format TypeScript and JavaScript code. It is also configure to add trailing commas to object literals and function parameters so git can show better diffs.
+* TSLint is used to detect issues that TS may not detect or to enforce rules related to web accessibility and performance. It is also used to enforce additional code style rules for code that prettier does not rewrite.
+* ESLint is used for JavaScript configuration files.
 
 ### React guidelines
 
