@@ -25,7 +25,7 @@ A production version of the project can be produced by running the following com
 yarn client/prod
 ```
 
-This outputs all production assets to the `public` directory in the project's root. Note that it building for a production environment may some time as this configuration instructs Webpack to perform linting, type checking, code splitting, minification and other optimizations.
+This outputs all production assets to the `public` directory in the project's root. Note that building for a production environment may take some time as this configuration instructs Webpack to perform linting, type checking, code splitting, minification and other optimizations.
 
 ### Build flags
 Build flags are provided to test the project with different configurations or to temporarily disable some checks in order to debug the code. These build flags can be toggled by prefixing the commands above:
