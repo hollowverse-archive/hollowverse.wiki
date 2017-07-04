@@ -1,7 +1,7 @@
 ## Setting up development environment
-We use [yarn](https://yarnpkg.com) package manager instead of npm to ensure that our dependencies are locked to specific versions so that that every time the dependencies are installed they are guaranteed to be consistent. This eliminates most of "works on my machine" issues.
+We use [Yarn](https://yarnpkg.com) package manager instead of NPM to ensure that our dependencies are locked to specific versions so that that every time the dependencies are installed they are guaranteed to be consistent. This eliminates most of "works on my machine" issues.
 
-Make sure to install yarn when you are starting out with the project. Follow the installation instructions for your operating system and then run `yarn` to install all the dependencies:
+Make sure to install Yarn when you are starting out with the project. Follow the installation instructions for your operating system and then run `yarn` to install all the dependencies:
 
 ```
 yarn
@@ -35,7 +35,7 @@ Build flags are provided to test the project with different configurations or to
 * `REACT=1`: Under the hood, Webpack replaces any import of `react` with `preact`. Preact is much smaller in size compared to React and provides a compatibility layer so this process should be completely transparent. Unless there is a good reason, you should not enable this flag in production.
 
 ### Analyzing the production bundle
-If you need to analyze you dependency graph or visualize the content of production bundles, you can produce a Webpack stats file by running the following command:
+If you need to analyze dependency graph of the codebase or visualize the content of production bundles, you can produce a Webpack stats file by running the following command:
 
 ```
 yarn client/stats
