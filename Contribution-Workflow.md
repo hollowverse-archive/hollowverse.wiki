@@ -1,5 +1,5 @@
 ## Setting up development environment
-We use [Yarn](https://yarnpkg.com) package manager instead of npm to ensure that our dependencies are locked to specific versions so that that every time the dependencies are installed they are guaranteed to be consistent. This eliminates most of "works on my machine" issues.
+We use [Yarn](https://yarnpkg.com) package manager instead of npm to ensure that our dependencies are locked to specific versions so that every time the dependencies are installed they are guaranteed to be consistent. This eliminates most of "works on my machine" issues.
 
 Make sure to install Yarn when you are starting out with the project. Follow the installation instructions for your operating system and then run `yarn` to install all the dependencies:
 
