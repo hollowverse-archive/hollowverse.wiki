@@ -35,7 +35,7 @@ Build flags are provided to test the project with different configurations or to
 * `REACT=1`: Under the hood, Webpack replaces any import of `react` with `preact`. Preact is much smaller in size compared to React and provides a compatibility layer so this process should be completely transparent. Unless there is a good reason, you should not enable this flag in production.
 
 ### Analyzing the production bundle
-If you need to analyze dependency graph of the codebase or visualize the content of production bundles, you can produce a Webpack stats file by running the following command:
+If you need to analyze the dependency graph of the codebase or visualize the content of production bundles, you can produce a Webpack stats file by running the following command:
 
 ```
 yarn client/stats
