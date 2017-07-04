@@ -30,8 +30,8 @@ This outputs all production assets to the `public` directory in the project's ro
 ### Build flags
 Build flags are provided to test the project with different configurations or to temporarily disable some checks in order to debug the code. These build flags can be toggled by prefixing the commands above:
 
-* `NO_PERF_CHECKS=1`: disables the size limits enforced on produced Webpack assets. The limits are only enforce in production.
-* `NO_LINT=1`: disables TSLint and ESLint. Because IDEs usually provide this functionality and it is expected that you fix linting issues as your are writing code, linting issues do not cause build failures in development.
+* `NO_PERF_CHECKS=1`: disables the size limits enforced on produced Webpack assets. The limits are only enforced in production.
+* `NO_LINT=1`: disables TSLint and ESLint in production. Because IDEs usually provide this functionality and it is expected that you fix linting issues as your are writing code, linting issues do not cause build failures in development.
 * `REACT=1`: Under the hood, Webpack replaces any import of `react` with `preact`. Preact is much smaller in size compared to React and provides a compatibility layer so it this process is transparent. Unless there is a good reason, you should not enable this flag in production.
 
 ### Analyzing the production bundle
