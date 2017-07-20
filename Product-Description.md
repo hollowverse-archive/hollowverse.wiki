@@ -116,7 +116,13 @@ An event is anything that happened that is relevant to the notable person's poli
 
 For the event to be posted on Hollowverse, it must be first documented on an external website and then cited as a source on the event.
 
-Each event must contain a quote from the source.
+Each event contains the following items: 
+
+* a quote from the source
+* a link to the source
+* the date on which the event took place
+* the name of the Hollowverse contributor
+* image of the Hollowverse contributor
 
 For the time being, we are thinking that any external web page can be a valid source. It's up to the community to up-vote and down-vote events.
 
