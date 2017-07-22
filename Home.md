@@ -25,6 +25,10 @@ Constants with immutable, primitive values should be written all uppercase, with
 ```typescript
 const API_BASE_URL: 'https://example.com/api/';
 
+const PUBLIC_PATH = path.resolve(
+  process.cwd(),
+  process.env.PUBLIC_PATH || './public',
+);
 ```
 
 Use snake-case for everything else that can be snake-cased, like URLs, repository names, and Discord channels, but not folder names.
