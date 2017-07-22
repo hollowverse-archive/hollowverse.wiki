@@ -20,7 +20,14 @@ Use camelCase for all technical items within source code such as variable names,
 
 For example, `validationApi` is ✅, `validationAPI` is ❌. 
 
-Use snake-case for everything that can be snake-cased, like URLs, repository names, and Discord channels, but not folder names.
+Constants with immutable, primitive values should be written all uppercase, with underscores to separate words, for example: 
+
+```typescript
+const API_BASE_URL: 'https://example.com/api/';
+
+```
+
+Use snake-case for everything else that can be snake-cased, like URLs, repository names, and Discord channels, but not folder names.
 
 ## Guidelines
 
