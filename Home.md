@@ -23,7 +23,7 @@ For example, `validationApi` is ✅, `validationAPI` is ❌.
 Constants with immutable, primitive values should be written all uppercase, with underscores to separate words, for example: 
 
 ```typescript
-const API_BASE_URL: 'https://example.com/api/';
+const API_BASE_URL = 'https://example.com/api/';
 
 const PUBLIC_PATH = path.resolve(
   process.cwd(),
