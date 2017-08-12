@@ -16,9 +16,15 @@ Use [Title Case](http://stickycontent.com/blog/are-you-team-title-case-or-team-s
 
 ### Naming technical items
 
-Use camelCase for variables names within source code. And use camelCase for folder names. camelCasing should [apply to acronyms](http://stackoverflow.com/a/27172000), too. 
+#### camelCase
 
-For example, `validationApi` is ✅, `validationAPI` is ❌. 
+Use camelCase for variables names within source code. camelCasing should [apply to acronyms](http://stackoverflow.com/a/27172000), too. 
+
+For example, `validationApi` is good, `validationAPI` is bad.
+
+Use camelCase for folder and file names, too. Exception can be made to files that are named by convention such as `README.md`, `Dockerfile`, `webpack.config.js`, etc.
+
+#### UPPERCASE
 
 Constants with immutable, primitive values should be written all uppercase, with underscores to separate words, for example: 
 
@@ -31,7 +37,9 @@ const PUBLIC_PATH = path.resolve(
 );
 ```
 
-Use snake-case for everything else that can be snake-cased, like URLs, repository names, and Discord channels, but not folder names.
+#### snake-case
+
+Use snake-case for everything else that can be snake-cased, like URLs, repository names, and Discord channels, but not folder and file names.
 
 ## Guidelines
 
