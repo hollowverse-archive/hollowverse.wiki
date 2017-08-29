@@ -22,7 +22,7 @@ Webpack is configured to reload any changes you make to the code automatically s
 A production version of the project can be produced by running the following command:
 
 ```
-yarn client/prod
+yarn client/build
 ```
 
 This outputs all production assets to the `public` directory in the project's root. Note that building for a production environment may take some time as this configuration instructs Webpack to perform linting, type checking, code splitting, minification and other optimizations.
