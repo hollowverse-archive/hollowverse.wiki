@@ -23,7 +23,7 @@ This is the structure of the file:
 ## How to add or update an encrypted file
 The encrypted files should be replaced with new ones when needed.
 
-To replace or add a new encrypted secret, place the unencrypted secret file in the `secrets` folder of the relevant repository and use OpenSSL to encrypt the file:
+To replace or add a new encrypted secret, place the unencrypted secret file in the `secrets` folder of the respective repository and use OpenSSL to encrypt the file:
 
 1. Generate a long, random password or passphrase, preferably using a password manager.
 2. The following command will encrypt the file `sumo.json`, the encrypted output will be saved to `sumo.json.enc`, encoded in base64 (replace <password> with the value generated in the previous step):
