@@ -58,7 +58,8 @@ the client-side should be as lightweight as possible
 
 ### JavaScript guidelines
 
-* For actual app code, doon't use JavaScript anywhere, only TypeScript. JavaScript may be used to write configuration files for developement tools like Webpack if type definitions for these files are not available/correct or if that tool is designed to consume configuration files written in JavaScript files.
+* For actual app code, don't use JavaScript anywhere, only TypeScript. JavaScript may be used to write configuration files for developement tools like Webpack if type definitions for these files are not available/correct or if that tool is designed to consume configuration files written in JavaScript.
+* For files written in JavaScript, `checkJs` should be set in `tsconfig.json` or `@ts-check` should be added to the start of the file to allow TypeScript to do type checking on JavaScript (although checks are less strict than TS files).
 * No default exports
 * Use async/await instead of Promises
 * `prettier` is used to automatically format TypeScript and JavaScript code. It is also configured to add trailing commas to object literals and function parameters so git can show better diffs.
