@@ -9,6 +9,16 @@ Key for Google Cloud Platform service account created for deployment tasks, used
 
 Key for Google Cloud Platform service account created for the [`lets-encrypt`](https://github.com/hollowverse/lets-encrypt) App Engine service, used to authenticate `gcloud` in order to create or update the SSL certificate settings in App Engine.
 
+
+## `gcloud.hollowbot.json.enc`
+
+Key for Google Cloud Platform service account created for [hollowbot](https://github.com/hollowverse/hollowbot), used to authenticate `gcloud` in order to perform deployment and get information about the services and instances of the project in App Engine.
+
+## `discord.json.enc`
+Contains the token and bot name of the Discord bot, which are required to connect the bot to the Hollowverse server on Discord.
+
+The structure of the file is defined in [`secrets/discord.json.d.ts`](https://github.com/hollowverse/hollowbot/tree/master/secrets/discord.json.d.ts) in the Hollowbot repository.
+
 ## `sumo.json.enc`
 A JSON file used containing the [Colllector ID](https://help.sumologic.com/Start-Here/02Getting-Started/Glossary#section_2) used to instantiate a `SumoLogger` instance on the server, to send logs to [Sumo Logic](https://www.sumologic.com/). The HTTP collector ID should be treated as a secret since it is publicly accessible and anyone can send logs to the collector endpoint.
 
