@@ -3,6 +3,7 @@ This page contains an alphabetically ordered list of definitions and acronyms of
 |Term|Acronym|Meaning|
 |:---:|:---:|:---|
 |Certificate Authority|CA|
+|Elastic Beanstalk|EB|
 |Facebook|FB|We use Facebook as our login provider|
 |Firebase|FB|We use Firebase as a backend-as-a-service|
 |Google App Engine|GAE|Service that's part of Google Cloud Platform|
