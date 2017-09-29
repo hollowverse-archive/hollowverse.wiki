@@ -100,8 +100,67 @@ Now you are ready to start a development instance of the API server:
 yarn dev
 ```
 
-This will start the API server in watch mode, so any changes to the database or server code will restart the server and any changes to the GraphQL schema files will regenerate the corresponding TypeScript type definitions.
+This will start the API server on http://localhost:8080/ in watch mode, so any changes to the database or server code will restart the server and any changes to the GraphQL schema files will regenerate the corresponding TypeScript type definitions.
+
+* The API endpoint is at http://localhost:8080/graphql
+* The GraphiQL interactive API client is at http://localhost:8080/graphiql
 
 For the best development experience, we recommend using a code editor with support for language server protocol and a compatible extension for GraphQL. One such editor is [Visual Studio Code](https://code.visualstudio.com) with [the GraphQL for VS Code extension](https://marketplace.visualstudio.com/items?itemName=kumar-harsh.graphql-for-vscode). The repository is already configured for this extension. Once installed, you will get syntax highlighting, comments, auto completion, jump to definition, validation and linting inside GraphQL files.
 
 _Note: unlike the TypeScript language server, you will need to save your changes to GraphQL files before the language server is informed of the changes._
+
+
+# Working with API queries that require authorization
+Some of the API queries expect that the user is authenticated. One such query is the `viewer` query:
+
+```graphql
+{
+  viewer {
+    name
+    email
+  }
+}
+```
+
+This query returns the name and email of the currently authenticated user. As [recommended by the GraphQL documentation](http://graphql.org/learn/authorization/), the authentication and authorization logic of the Hollowverse API is implemented at [the business logic layer](http://graphql.org/learn/thinking-in-graphs/#business-logic-layer).
+
+For the Hollowverse API, the standard HTTP `Authorization` header is used to handle user authentication. For queries that require authorization, we expect that header to be of the form:
+
+```http
+Authorization: Basic <access_token>
+```
+
+Where `<access_token>` is a valid Facebook access token issued for a particular user of the Hollowverse Facebook application after the user grants permission to the Hollowverse application on Facebook.
+
+This process is automatically handled by the Facebook JavaScript SDK, which is used by our frontend website.
+
+If you are a member of the core Hollowverse team and have access to the Hollowverse application on Facebook, you can use the [Facebook Graph API Explorer tool](https://developers.facebook.com/tools/explorer/1151099935001443) to issue an access token for the Hollowverse app and use it for authenticated queries while working on the API.
+
+After obtaining the access token, you can create your account on the development instance of the database by running the following mutation in your local GraphiQL:
+
+```graphql
+mutation {
+  createUser(data: {fbAccessToken: "<access_token>"}) {
+    name
+  }
+}
+
+```
+Now that you have an account, you can use it to perform queries that require a registered user.
+
+The GraphiQL server is already configured to read the environment variable `FB_ACCESS_TOKEN` in development and pass it to the GraphQL endpoint. You just need to run:
+
+```
+FB_ACCESS_TOKEN='<access_token>' yarn dev
+```
+
+Test that it works by viewing your account details:
+
+```graphql
+{
+  viewer {
+    name
+    email
+  }
+}
+```
