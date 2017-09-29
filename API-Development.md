@@ -83,6 +83,8 @@ export class User extends BaseEntity {
 
 Note that all entities **must extend the `BaseEntity` class** defined in the `entities/base.ts` file to ensure that the validation and sanitization are applied when inserting or updating an entity.
 
+TypeORM, class-validator and class-sanitizer are all written in TypeScript so you get excellent type checking and auto-completion when working with the database code.
+
 ## Making changes to the GraphQL schema
 The [`src/schema.graphql`](https://github.com/hollowverse/api/blob/master/src/schema.graphql) file serves as the source of truth for the API schema. TypeScript definitions are automatically generated from this file using [a CLI tool](https://github.com/3VLINC/graphql-to-typescript).
 
