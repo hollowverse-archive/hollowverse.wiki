@@ -17,7 +17,7 @@ cd ./hollowverse-api
 yarn
 ```
 
-You will also need a local instance of MySQL. We recommend using Docker to launch an isolated instance for development. This way you can easily remove the database and start again if something goes wrong while developing.
+We use a standard MySQL instance to store all the data exposed via the API. During development, you will also need a local instance of MySQL. We recommend using Docker to launch an isolated instance for development. This way you can easily remove the database and start again if something goes wrong while developing.
 
 The following command will fetch the official MySQL Docker image and run a container with the standard MySQL port exposed to your operating system:
 
@@ -25,7 +25,7 @@ The following command will fetch the official MySQL Docker image and run a conta
 docker run -d -p 3306 --name 'mysql-hollowverse' --network host -e MYSQL_ROOT_PASSWORD='123456' -e MYSQL_DATABASE='hollowverse' mysql
 ```
 
-The database name, port and password must match the fallback connection configuration defined in [src/database/connection.ts](https://github.com/hollowverse/api/blob/master/src/database/connection.ts).
+The database name, port and password above match the fallback connection configuration defined in [src/database/connection.ts](https://github.com/hollowverse/api/blob/master/src/database/connection.ts). So it's better to stick to these so you do not have to change the connection code.
 
 To fill the database with randomly generated data, run the following command:
 
@@ -37,10 +37,12 @@ yarn database/mock
 The database layer resides in the [src/database](https://github.com/hollowverse/api/tree/master/src/database) directory. We use [TypeORM](https://github.com/typeorm/typeorm) to communicate with the database. The models (or entities as they are called in TypeORM terminology) are defined in the `entities` folder.
 
 
-### Validations
+### Input validation and sanitiation
 It's important that the validation rules are implemented at the database layer level, not at the query layer level. This ensures that changes to the GraphQL schema do not cause malformed or invalid input to leak into the database.
 
-Two great libraries that integrate very well with TypeORM are [class-validator](https://github.com/pleerock/class-validator)  and [class-sanitizer](https://github.com/pleerock/class-sanitizer/issues) which exports many decorators to help with validation and sanitization of user input in a declarative way:
+Although the GraphQL layer performs some initial input validation, like checking if URLs and email addresses are valid, this is only intended for displaying friendly error messages when querying the API. The actual validation process should be performed at the database layer.
+
+Two great libraries that integrate very well with TypeORM are [class-validator](https://github.com/pleerock/class-validator)  and [class-sanitizer](https://github.com/pleerock/class-sanitizer) which export many [decorators](https://www.typescriptlang.org/docs/handbook/decorators.html) to help with validation and sanitization of user input in a declarative way:
 
 ```typescript
 import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
