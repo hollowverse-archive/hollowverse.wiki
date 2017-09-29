@@ -42,7 +42,7 @@ It's important that the validation rules are implemented at the database layer l
 
 Although the GraphQL layer performs some initial input validation, like checking if URLs and email addresses are valid, this is only intended for displaying friendly error messages when querying the API. The actual validation process should be performed at the database layer.
 
-Two great libraries that integrate very well with TypeORM are [class-validator](https://github.com/pleerock/class-validator)  and [class-sanitizer](https://github.com/pleerock/class-sanitizer) which export many [decorators](https://www.typescriptlang.org/docs/handbook/decorators.html) to help with validation and sanitization of user input in a declarative way:
+Two great libraries that integrate very well with TypeORM are [`class-validator`](https://github.com/pleerock/class-validator)  and [`class-sanitizer`](https://github.com/pleerock/class-sanitizer) which export many [decorators](https://www.typescriptlang.org/docs/handbook/decorators.html) to help with validation and sanitization of user input in a declarative way:
 
 ```typescript
 import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
@@ -83,7 +83,7 @@ export class User extends BaseEntity {
 
 Note that all entities **must extend the `BaseEntity` class** defined in the `entities/base.ts` file to ensure that the validation and sanitization are applied when inserting or updating an entity.
 
-TypeORM, class-validator and class-sanitizer are all written in TypeScript so you get excellent type checking and auto-completion when working with the database code.
+TypeORM, `class-validator` and `class-sanitizer` are all written in TypeScript so you get excellent type checking and auto-completion when working with the database code.
 
 ## Making changes to the GraphQL schema
 The [`src/schema.graphql`](https://github.com/hollowverse/api/blob/master/src/schema.graphql) file serves as the source of truth for the API schema. TypeScript definitions are automatically generated from this file using [a CLI tool](https://github.com/3VLINC/graphql-to-typescript).
