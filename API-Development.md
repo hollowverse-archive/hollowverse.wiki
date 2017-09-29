@@ -9,7 +9,13 @@ After getting familiar with the basics, head over to the [GraphiQL interactive p
 
 ## Making changes to the API code
 
-To start work on the API code, fork the API repository, [hollowverse/api](https://github.com/hollowverse/api), and install the dependencies using [`yarn`](https://yarnpkg.com/en/).
+To start work on the API code, fork [hollowverse/api](https://github.com/hollowverse/api), and install the dependencies using [`yarn`](https://yarnpkg.com/en/).
+
+```
+git clone <url to your fork> ./hollowverse-api
+cd ./hollowverse-api
+yarn
+```
 
 You will also need a local instance of MySQL. We recommend using Docker to launch an isolated instance for development. This way you can easily remove the database and start again if something goes wrong while developing.
 
@@ -28,13 +34,13 @@ yarn database/mock
 ```
 
 ## Working with the database
-The database layer resides in the [src/database](https://github.com/hollowverse/api/tree/master/src/database) directory. We use [TypeORM](https://github.com/typeorm/typeorm) to communicated with the database. The models (or entities as they are called in TypeORM terminology) are defined in the `entities` folder.
+The database layer resides in the [src/database](https://github.com/hollowverse/api/tree/master/src/database) directory. We use [TypeORM](https://github.com/typeorm/typeorm) to communicate with the database. The models (or entities as they are called in TypeORM terminology) are defined in the `entities` folder.
 
 
 ### Validations
 It's important that the validation rules are implemented at the database layer level, not at the query layer level. This ensures that changes to the GraphQL schema do not cause malformed or invalid input to leak into the database.
 
-Two great libraries that integrate very well with TypeORM are [class-validator](https://github.com/pleerock/class-validator), and [class-sanitizer](https://github.com/pleerock/class-sanitizer/issues) which exports many decorators to help with validation and sanitization of user input in a declarative way:
+Two great libraries that integrate very well with TypeORM are [class-validator](https://github.com/pleerock/class-validator)  and [class-sanitizer](https://github.com/pleerock/class-sanitizer/issues) which exports many decorators to help with validation and sanitization of user input in a declarative way:
 
 ```typescript
 import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
