@@ -5,7 +5,7 @@ To get started with the development of the API, you should familiarize yourself 
 * [Queries and Mutations](http://graphql.org/learn/queries/)
 * [Schemas & Types](http://graphql.org/learn/schema/)
 
-After getting familiar with the basics, head over to the [GraphiQL interactive playground for the Hollowverse API](https://api.hollowverse.com/graphiql). Try performing a couple of queries and check the results. GraphiQL will help you with automatic completion, comments, and documentation.
+After getting familiar with the basics, head over to the [GraphiQL interactive playground for the Hollowverse API](https://api.hollowverse.com/graphiql). Try performing a couple of queries and check the results. GraphiQL will help you with automatic completion, comments and documentation.
 
 ## Making changes to the API code
 
