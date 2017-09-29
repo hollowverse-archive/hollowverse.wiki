@@ -27,7 +27,58 @@ To fill the database with randomly generated data, run the following command:
 yarn database/mock
 ```
 
-You will also need to generate TypeScript types from the GraphQL schema:
+## Working with the database
+The database layer resides in the [src/database](https://github.com/hollowverse/api/tree/master/src/database) directory. We use [TypeORM](https://github.com/typeorm/typeorm) to communicated with the database. The models (or entities as they are called in TypeORM terminology) are defined in the `entities` folder.
+
+
+### Validations
+It's important that the validation rules are implemented at the database layer level, not at the query layer level. This ensures that changes to the GraphQL schema do not cause malformed or invalid input to leak into the database.
+
+Two great libraries that integrate very well with TypeORM are [class-validator](https://github.com/pleerock/class-validator), and [class-sanitizer](https://github.com/pleerock/class-sanitizer/issues) which exports many decorators to help with validation and sanitization of user input in a declarative way:
+
+```typescript
+import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
+import { IsEmail, IsUrl, ValidateIf } from 'class-validator';
+import { Trim } from 'class-sanitizer';
+import { BaseEntity } from './base';
+
+/**
+ * A Hollowverse user
+ */
+@Entity()
+export class User extends BaseEntity {
+  @PrimaryGeneratedColumn('uuid') id: string;
+
+  @ValidateIf((_, v) => typeof v === 'string')
+  @IsEmail({
+    allow_display_name: false,
+    require_tld: true,
+  })
+  @Column({ type: 'varchar', unique: true, nullable: true })
+  email: string | null;
+
+  @Trim()
+  @Column({ type: 'varchar', nullable: false })
+  name: string;
+
+  @ValidateIf((_, v) => typeof v === 'string')
+  @IsUrl({
+    require_protocol: true,
+    require_valid_protocol: true,
+    protocols: ['https', 'http'],
+  })
+  @Column({ type: 'text', nullable: true })
+  photoUrl: string | null;
+}
+
+```
+
+Note that all entities **must extend the `BaseEntity` class** defined in the `entities/base.ts` file to ensure that the validation and sanitization are applied when inserting or updating an entity.
+
+## Making changes to the GraphQL schema
+The [`src/schema.graphql`](https://github.com/hollowverse/api/blob/master/src/schema.graphql) file serves as the source of truth for the API schema. TypeScript definitions are automatically generated from this file using [a CLI tool](https://github.com/3VLINC/graphql-to-typescript).
+
+To generate TypeScript types from the GraphQL schema, run the following command:
 
 ```
 yarn generate-schema-types
@@ -41,3 +92,6 @@ yarn dev
 
 This will start the API server in watch mode, so any changes to the database or server code will restart the server and any changes to the GraphQL schema files will regenerate the corresponding TypeScript type definitions.
 
+For the best development experience, we recommend using a code editor with support for language server protocol and a compatible extension for GraphQL. One such editor is [Visual Studio Code](https://code.visualstudio.com) with [the GraphQL for VS Code extension](https://marketplace.visualstudio.com/items?itemName=kumar-harsh.graphql-for-vscode). The repository is already configured for this extension. Once installed, you will get syntax highlighting, comments, auto completion, jump to definition, validation and linting inside GraphQL files.
+
+_Note: unlike the TypeScript language server, you will need to save your changes to GraphQL files before the language server is informed of the changes._
