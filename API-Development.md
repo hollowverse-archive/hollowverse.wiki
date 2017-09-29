@@ -134,7 +134,7 @@ Where `<access_token>` is a valid Facebook access token issued for a particular 
 
 This process is automatically handled by the Facebook JavaScript SDK, which is used by our frontend website.
 
-If you are a member of the core Hollowverse team and have access to the Hollowverse application on Facebook, you can use the [Facebook Graph API Explorer tool](https://developers.facebook.com/tools/explorer/1151099935001443) to issue an access token for the Hollowverse app and use it for authenticated queries while working on the API.
+If you are a member of the core Hollowverse team and have access to the Hollowverse application on Facebook, you can use the [Facebook Graph API Explorer tool](https://developers.facebook.com/tools/explorer/1151099935001443) to issue an access token for the Hollowverse app and use it for authenticated queries while working on the API. Otherwise, you can [create your own Facebook application](https://developers.facebook.com/apps/) and use it for development.
 
 After obtaining the access token, you can create your account on the development instance of the database by running the following mutation in your local GraphiQL:
 
