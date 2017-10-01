@@ -25,7 +25,7 @@ The following command will fetch the official MySQL Docker image and run a conta
 docker run -d -p 3306 --name 'mysql-hollowverse' --network host -e MYSQL_ROOT_PASSWORD='123456' -e MYSQL_DATABASE='hollowverse' mysql
 ```
 
-The database name, port and password above match the fallback connection configuration defined in [src/database/connection.ts](https://github.com/hollowverse/api/blob/master/src/database/connection.ts). So it's better to stick to these so you do not have to change the connection code.
+The database name, port and password above match the fallback connection configuration defined in [src/database/connection.ts](https://github.com/hollowverse/api/blob/master/src/database/connection.ts). We recommend sticking to these so you do not have to change the connection code.
 
 To fill the database with randomly generated data, run the following command:
 
