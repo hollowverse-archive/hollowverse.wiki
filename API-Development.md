@@ -17,7 +17,7 @@ cd ./hollowverse-api
 yarn
 ```
 
-We use a standard MySQL instance to store all the data exposed via the API. During development, you will also need a local instance of MySQL. We recommend using Docker to launch an isolated instance for development. This way you can easily remove the database and start again if something goes wrong while developing.
+We use a standard MySQL instance to store all the data exposed via the API. During development, you will need a local instance of MySQL. We recommend using Docker to launch an isolated instance for development. This way you can easily remove the database and start again if something goes wrong while developing.
 
 The following command will fetch the official MySQL Docker image and run a container with the standard MySQL port exposed to your operating system:
 
