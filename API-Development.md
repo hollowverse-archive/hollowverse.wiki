@@ -51,6 +51,8 @@ docker container ls
 
 It is usually called `api_api_1`.
 
+The database connection is exposed on the standard MySQL port (3306), so that the database can be inspected with [MySQL Workbench](https://www.mysql.com/products/workbench/) or similar applications.
+
 ## Working with the database
 The database layer resides in the [src/database](https://github.com/hollowverse/api/tree/master/src/database) directory. We use [TypeORM](https://github.com/typeorm/typeorm) to communicate with the database. The models (or entities as they are called in TypeORM terminology) are defined in the `entities` folder.
 
