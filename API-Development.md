@@ -14,24 +14,42 @@ To start work on the API code, fork [hollowverse/api](https://github.com/hollowv
 ```
 git clone <url to your fork> ./hollowverse-api
 cd ./hollowverse-api
-yarn
 ```
 
-We use a standard MySQL instance to store all the data exposed via the API. During development, you will need a local instance of MySQL. We recommend using Docker to launch an isolated instance for development. This way you can easily remove the database and start again if something goes wrong while developing.
-
-The following command will fetch the official MySQL Docker image and run a container with the standard MySQL port exposed to your operating system:
+We use [Docker Compose](https://docs.docker.com/compose/install/) to isolate the development environment. Run the following command to start the API and database servers in development mode:
 
 ```
-docker run -d -p 3306 --name 'mysql-hollowverse' --network host -e MYSQL_ROOT_PASSWORD='123456' -e MYSQL_DATABASE='hollowverse' mysql
+docker-compose up --build
 ```
 
-The database name, port and password above match the fallback connection configuration defined in [src/database/connection.ts](https://github.com/hollowverse/api/blob/master/src/database/connection.ts). We recommend sticking to these so you do not have to change the connection code.
+On first run:
 
-To fill the database with randomly generated data, run the following command:
+* The MySQL database is created and started
+* All the dependencies of the API server are installed
+* The API server is started on port 8080
+
+This may take a few minutes. You can monitor the logs in the terminal window to see when it's finished.
+
+
+To fill the database with randomly generated data, log in to the API container:
+
+```
+docker container exec -i -t <container name or ID> /bin/sh
+```
+
+Then execute the following command:
 
 ```
 yarn database/mock
 ```
+
+The container name can be obtained by listing the running containers:
+
+```
+docker container ls
+```
+
+It is usually called `api_api_1`.
 
 ## Working with the database
 The database layer resides in the [src/database](https://github.com/hollowverse/api/tree/master/src/database) directory. We use [TypeORM](https://github.com/typeorm/typeorm) to communicate with the database. The models (or entities as they are called in TypeORM terminology) are defined in the `entities` folder.
