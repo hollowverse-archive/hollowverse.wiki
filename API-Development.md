@@ -9,7 +9,7 @@ After getting familiar with the basics, head over to the [GraphiQL interactive p
 
 ## Making changes to the API code
 
-To start work on the API code, fork [hollowverse/api](https://github.com/hollowverse/api), and install the dependencies using [`yarn`](https://yarnpkg.com/en/).
+To start work on the API code, fork [hollowverse/api](https://github.com/hollowverse/api):
 
 ```
 git clone <url to your fork> ./hollowverse-api
