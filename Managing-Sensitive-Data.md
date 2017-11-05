@@ -2,18 +2,6 @@
 
 The repositories in the Hollowverse organization contain several encrypted files that contain sensitive data (private keys, JWT tokens, secret URLs) used for authenticating to various services used by Hollowverse. These files should be decrypted on the CI before deploying the project to Google Cloud Platform. The encryption passwords for each file are stored as secure environment variables in Travis settings.
 
-## `gcloud.travis.json.enc`
-Key for Google Cloud Platform service account created for deployment tasks, used in Travis to authenticate `gcloud` in order to deploy the project to App Engine.
-
-## `gcloud.letsEncrypt.json.enc`
-
-Key for Google Cloud Platform service account created for the [`lets-encrypt`](https://github.com/hollowverse/lets-encrypt) App Engine service, used to authenticate `gcloud` in order to create or update the SSL certificate settings in App Engine.
-
-
-## `gcloud.hollowbot.json.enc`
-
-Key for Google Cloud Platform service account created for [hollowbot](https://github.com/hollowverse/hollowbot), used to authenticate `gcloud` in order to perform deployment and get information about the services and instances of the project in App Engine.
-
 ## `discord.json.enc`
 Contains the token and bot name of the Discord bot, which are required to connect the bot to the Hollowverse server on Discord.
 
