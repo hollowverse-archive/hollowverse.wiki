@@ -12,8 +12,9 @@ After getting familiar with the basics, head over to the [GraphiQL interactive p
 To start work on the API code, fork [hollowverse/api](https://github.com/hollowverse/api):
 
 ```
-git clone <url to your fork> ./hollowverse-api
-cd ./hollowverse-api
+mkdir hollowverse
+git clone <url to your fork> ./hollowverse/api
+cd ./hollowverse/api
 ```
 
 We use [Docker Compose](https://docs.docker.com/compose/install/) to isolate the development environment. Run the following command to start the API and database servers in development mode:
