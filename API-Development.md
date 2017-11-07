@@ -12,7 +12,7 @@ After getting familiar with the basics, head over to the [GraphiQL interactive p
 To start work on the API code, fork [hollowverse/api](https://github.com/hollowverse/api):
 
 ```
-mkdir hollowverse
+mkdir -p ./hollowverse
 git clone <url to your fork> ./hollowverse/api
 cd ./hollowverse/api
 ```
