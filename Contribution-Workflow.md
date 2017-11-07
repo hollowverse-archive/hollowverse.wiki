@@ -11,17 +11,19 @@ To get started with the development:
    git clone <url to your fork> ./hollowverse/hollowverse
   ```
 3. You will also need a local instance of our API, which can be set up by following [the API development guide](https://github.com/hollowverse/hollowverse/wiki/API-Development).
-3. Switch to the cloned repository:
-  ```
-  cd ./hollowverse/hollowverse
-  ```
-4. Bring up the Docker Compose service:
-    
-    a. if you have set up a local API instance with the default ports:
+4. Switch to the cloned repository:
+    ```
+    cd ./hollowverse/hollowverse
+    ```
+5. Bring up the Docker Compose service:
+    * if you have set up a local API instance with the default ports:
+      
       ```
       docker-compose up --build
       ```
-    b. if you have set up a local API instance with custom ports:
+      
+    * if you have set up a local API instance with custom ports:
+      
       ```
       API_PORT=<custom API port> docker-compose up --build
       ```
@@ -52,6 +54,8 @@ Build flags are provided to test the project with different configurations or to
 If you need to analyze the dependency graph of the codebase or visualize the content of production bundles, you can produce a Webpack stats file by running the following command:
 
 ```
+docker container ls # Get the name or ID of `hollowverse_website`
+docker exec -i -t <container name or ID> /bin/sh
 yarn client/stats
 ```
 
