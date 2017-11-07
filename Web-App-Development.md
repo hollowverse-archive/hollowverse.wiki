@@ -6,10 +6,10 @@ To get started with the development:
 
 1. [Install Docker Compose](https://docs.docker.com/compose/install/).
 2. Fork [hollowverse/hollowverse](https://github.com/hollowverse/hollowverse), and clone the fork to your machine:
-  ```
-   mkdir -p ./hollowverse
-   git clone <url to your fork> ./hollowverse/hollowverse
-  ```
+    ```
+     mkdir -p ./hollowverse
+     git clone <url to your fork> ./hollowverse/hollowverse
+    ```
 3. You will also need a local instance of our API, which can be set up by following [the API development guide](https://github.com/hollowverse/hollowverse/wiki/API-Development).
 4. Switch to the cloned repository:
     
