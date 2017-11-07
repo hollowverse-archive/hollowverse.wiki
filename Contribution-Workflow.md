@@ -28,7 +28,7 @@ To get started with the development:
       API_PORT=<custom API port> docker-compose up --build
       ```
 
-When the Docker container is started, all the required Node.js dependencies are installed inside the container, and an instance of [Webpack development server](https://webpack.js.org/configuration/dev-server/) will start inside the container. The server is exposed to the host operating system on port 8081, so you can access it on http://localhost:8081.
+When the Docker container is started, all the required Node.js dependencies are installed inside the container, and an instance of [Webpack development server](https://webpack.js.org/configuration/dev-server/) will start inside the container. The server is exposed to the host operating system on port 8081, so you can access it from your browser on http://localhost:8081.
 You can also customize the web app port by setting the `WEBPACK_DEV_PORT` environment variable when starting the Docker Compose service.
 
 Webpack is configured to reload any changes you make to the code automatically so you don't have to reload the page in your browser to see the changes.
