@@ -13,3 +13,10 @@ PRs that are work-in-progress will have a the `work-in-progress` label on them. 
 
 The PR may contain commit messages that can be helpful for seeing progress and for reviewing the changes on the PR.
 
+## Next steps
+Now that you are familiar with the contribution workflow for Hollowverse, you are ready to start your first PR!
+
+Follow the guides to get started with the development of the web app and API:
+
+* [Web App Development](../Web-App-Development)
+* [API Development](../API-Development)
