@@ -1,81 +1,161 @@
-This document complements the content of our README file.
+This document gives an overview about the Hollowverse product.
 
-## Supported browsers
+Note: this document is not intended as the source of truth or a technical spec. It is always a work-in-progress and may be out of date.
 
-Evergreen browsers. For desktop that's Edge, Firefox, Chrome, and Safari. For mobile it's Chrome and Safari.
+# What is Hollowverse?
 
-## Supported screen sizes
+It's interesting to know what ideas and values are important to famous and influential people. What values are important to someone like Bill Gates? Does he believe in secular, Christian, or Buddhist values? Is he a Republican or a Democrat? Is he an environmentalist, or maybe an animal rights advocate? Is he more of a capitalist or a socialist?
 
-We are building Hollowverse with a mobile-only approach and we don't support any breakpoints for larger screens. Please use the iPhone 6 Preset in Chrome Developer Tools as a reference for development and discussions regarding the layout/design of the application.
+Hollowverse was started to answer these questions.
 
-## Naming things
+The goal is to create a platform where people can easily contribute this information about notable individuals.
 
-### Application UI and documentation
+In a way, Hollowverse is like Wikipedia, but it is dedicated to this niche and we want to go deeper into it.
 
-Use [Title Case](http://stickycontent.com/blog/are-you-team-title-case-or-team-sentence-case) for the topmost title, but use [Sentence case](http://stickycontent.com/blog/are-you-team-title-case-or-team-sentence-case) for everything else.
+# Why is it called Hollowverse?
 
-### Naming technical items
+We asked for name suggestions on a forum and somebody came up with this name. They had an explanation for why this is a suitable name--I think they said something about hollow universe. But we picked the name because we thought it sounded cool.
 
-#### camelCase
+# How will content be generated and moderated?
 
-Use camelCase for variables names within source code. camelCasing should [apply to acronyms](http://stackoverflow.com/a/27172000), too. 
+The goal and the challenge is to ultimately not have any manual human editorial oversight. Content should be fully generated and moderated by the community with the support of the platform. Each and every piece of content should be contributed and voted upon by members of the community. A ranking algorithm will determine how content is sorted and displayed.
 
-For example, `validationApi` is good, `validationAPI` is bad.
+# Do you have a source of seed data?
 
-Use camelCase for folder and file names, too. Exception can be made to files that are named by convention such as `README.md`, `Dockerfile`, `webpack.config.js`, etc.
+Hollowverse.com has been live for several years and receives more than a million page-views per month. Once we've built the new platform, we'll migrate whatever is suitable from the old Hollowverse to the new one.
 
-#### UPPERCASE
+# Concepts
 
-Constants with immutable, primitive values should be written all uppercase, with underscores to separate words, for example: 
+Below are some of the main concepts of the platform
 
-```typescript
-const API_BASE_URL = 'https://example.com/api/';
+## User types
 
-const PUBLIC_PATH = path.resolve(
-  process.cwd(),
-  process.env.PUBLIC_PATH || './public',
-);
+Currently, there are two user types: contributor and reader. We use the term "user" or "users" to refer to all user types.
+
+### Reader
+
+A reader is a visitor who doesn't have an account. They can read and *vote on* content.
+
+### Contributor
+
+Is a person who has an account. They have all the privileges of a reader and can add content and edit and delete their own content.
+
+## Notable person's page
+
+The main attraction will be the pages of notable persons. A notable person is someone whose beliefs may be of interest to others. It could be an entertainer, a scientist, a business person, a politician, or anybody.
+
+Each page of a notable person would have some or all of the following items:
+
+* Name
+* Picture
+* Labels
+* Summary
+* Events
+
+```
+┌─────────────────────────────────────────────────────────┐                                     
+│┌──────────────────┐  Religion, politics, and ideas of...│                                     
+││                  │  +-+-+-+-+-+-+-+ +-+-+-+-+-+-+-+    │       │                             
+││                  │  |M|i|c|h|a|e|l| |J|a|c|k|s|o|n|    │       │                             
+││                  │  +-+-+-+-+-+-+-+ +-+-+-+-+-+-+-+    │       │                             
+││    Picture of    │                                     │       │                             
+││ Michael Jackson  │ ┌────────────────┐┌────────┐┌─────┐ │       │  Name, picture, and labels  
+││                  │ │Jehova's Witness││Musician││Black│ │       │                             
+││                  │ └────────────────┘└────────┘└─────┘ │       │                             
+││                  │ ┌─────────────┐                     │       │                             
+│└──────────────────┘ │Non-political│                     │       │                             
+│                     └─────────────┘                     │                                     
+│  ┌───────┐                                              │                                     
+│┌─┤Summary├─────────────────────────────────────────────┐│                                     
+││ └───────┘                                             ││                                     
+││ Michael was born a Jehovah's Witness but upon         ││       │                             
+││ reaching success, the church rejected him for being   ││       │  The highest ranked summary.
+││ too "worldly." His subsequent religious beliefs are   ││       │                             
+││ highly speculated ranging from Kabbalah to Islam to a ││       │  The "See more summaries..."
+││ New Age spirituality.                                 ││       │  link takes the user to a   
+││                                                       ││       │  page where they can view   
+││ Michael was not political, never making any political ││       │  more contributed summaries 
+││ contributions or...etc                                ││       │  and vote on them.          
+││                                     ┌────────────────┐││       │                             
+│└─────────────────────────────────────┤By: Awesome Gal ├┘│                                     
+│                  See more summaries..└────────────────┘ │                                     
+│─────────────────────────────────────────────────────────│                                     
+│┌───────────────────────────────────────────────────────┐│                                     
+││ ║ Let us dream of tomorrow where we can truly love    ││                                     
+││ ║ from the soul, and know love as the ultimate truth  ││                                     
+││ ║ at the heart of all creation                        ││                                     
+││   Source: link.com/to/some/webpage                    ││                                     
+││                                                       ││                                     
+││ This shows Michael was blah blah blah...              ││       │                             
+││                           ┌──────────────────────────┐││       │  Events.                    
+│└───────────────────────────┤Added by: John Fantastico ├┘│       │                             
+│                            └──────────────────────────┘ │       │  These are events relevant  
+│┌───────────────────────────────────────────────────────┐│       │  to the notable person. They
+││ ║ Michael was very concerned about the wellbeing of   ││       │  consist of a quote, a      
+││ ║ every creature                                      ││       │  source, and a brief comment
+││   Source: link.com/to/some/michael-authority          ││       │  by the contributor.        
+││                                                       ││       │                             
+││ Michael's long time friend said that he               ││                                     
+││ cared about animals. He was an animals                ││                                     
+││ rights advocate.            ┌────────────────────────┐││                                     
+│└─────────────────────────────┤Added by: Mr. Incredible├┘│                                     
+│                              └────────────────────────┘ │                                     
+│┌───────────────────────────────────────────────────────┐│                                     
+└┴───────────────────────────────────────────────────────┴┘                                     
 ```
 
-#### snake-case
+## Labels
 
-Use snake-case for everything else that can be snake-cased, like URLs, repository names, and Discord channels, but not folder and file names.
+Labels are an attempt to categorize notable people. Labels can be about a notable person's ethnicity, profession, nationality, sexual orientation, political beliefs, or any interesting labels that can be applied to them.
 
-## Guidelines
+We do not yet have a concrete criteria for what a label may or may not be.
 
-### UX guidelines
+## Events
 
-* Layout should redraw as little as possible as data comes in
-* Follow the advice in [this article](https://goo.gl/1V7aJw)
-* Use optimistic updates wherever possible
+An event is anything that happened that is relevant to the notable person's politics, religion, or values. It can be something they said or something an authority said about them. It can be an action they took, like making a donation to a cause or appearing at rally.
 
-### Engineering guidelines
+For the event to be posted on Hollowverse, it must be first documented on an external website and then cited as a source on the event.
 
-* Use strong static types to mitigate some of the need of unit testing
-* When a runtime bug is discovered, think about how to prevent it with stronger typing
-* Anything that can be executed server-side (such as business logic) should be executed server-side,
-the client-side should be as lightweight as possible
+Each event contains the following items: 
 
-### JavaScript guidelines
+* a quote from the source
+* a link to the source
+* the date on which the event took place
+* the name of the Hollowverse contributor
+* image of the Hollowverse contributor
 
-* For actual app code, don't use JavaScript anywhere, only TypeScript. JavaScript may be used to write configuration files for developement tools like Webpack if type definitions for these files are not available/correct or if that tool is designed to consume configuration files written in JavaScript.
-* For files written in JavaScript, `checkJs` should be set in `tsconfig.json` or `@ts-check` should be added to the start of the file to allow TypeScript to do type checking on JavaScript (although checks are less strict than TS files).
-* No default exports
-* Use async/await instead of Promises
-* `prettier` is used to automatically format TypeScript and JavaScript code. It is also configured to add trailing commas to object literals and function parameters so git can show better diffs.
-* TSLint is used to detect issues that TS may not detect or to enforce rules related to web accessibility and performance. It is also used to enforce additional code style rules for parts of code that prettier does not rewrite.
-* ESLint is used for JavaScript configuration files.
+For the time being, we are thinking that any external web page can be a valid source. It's up to the community to up-vote and down-vote events.
 
-### React guidelines
+## Summary
 
-* Only page-level components may have lifecycle hooks. Other components may not
-* No stateless functional components, for consistency and simplicity's sake
-* Do not use `setState`. All state, including UI state, must be contained in Redux
+When a Notable Person's page has enough events, contributors can add a summary. A summary is a couple of very short paragraphs summarizing the person's religion, politics, and values.
 
-## More information
+Anybody can add a summary, and the ranking algorithm determines what summary is displayed on the main page. But there should be a page listing all summaries.
 
-To familiarize yourself more with the project, check out the links on the sidebar at the [top of the page](#wiki-wrapper).
+## Items discussion page
 
-## Other questions
+Picture, name, label, summary, event, and each item should have its own unique URL with a Facebook comments box dedicated to it. 
 
-If you have other questions or need help with anything, please either open an issue or join our [chatroom on the Discord network](https://discord.gg/gJpv9A9) and feel free to send us private messages.
+For example, an event on Michael Jackson's page would have its unique URL, e.g. `http://hollowverse.com/michael-jackson/event/23894239`, which lists the event as will as a Facebook comments box below it where users can discuss the particular event.
+
+# Main pages
+
+Currently, there are two main pages: homepage and a notable person's page.
+
+## Homepage
+
+The homepage only contains a search box. When the user submits a search we either take the user to the page of the person for whom they searched or we show feedback on the homepage itself.
+
+## Notable Person's page
+
+A notable person's page is, as described above, contains information about the person's politics, religion, and values.
+
+## Other pages
+
+There would need to be a "Create a Notable Person's page" page to allow us to create new pages. We would also need an admin page where we can create UI for administrative tasks.
+
+We may eventually add a Contributor's Page, which would be a Contributor Profile page listing their contributions. It may or may not be public.
+
+# Work in progress
+
+This document is still developing. We don't really know what the final Hollowverse is going to look like. We'll try to update this document as our ideas crystalize so that anyone interested can get an understanding of the product. For now, this is what we have :)
