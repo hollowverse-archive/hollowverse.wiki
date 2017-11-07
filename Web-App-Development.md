@@ -12,6 +12,7 @@ To get started with the development:
   ```
 3. You will also need a local instance of our API, which can be set up by following [the API development guide](https://github.com/hollowverse/hollowverse/wiki/API-Development).
 4. Switch to the cloned repository:
+    
     ```
     cd ./hollowverse/hollowverse
     ```
