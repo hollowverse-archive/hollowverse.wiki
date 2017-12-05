@@ -21,4 +21,4 @@ We need a tool that will lint file and directory names to make them adhere to ce
 The same tool can also have the functionality to enforce that an empty line is added to the end-of-file (see [why this is recommended](http://stackoverflow.com/questions/2287967/why-is-it-recommended-to-have-empty-line-in-the-end-of-file)). A [rule](http://eslint.org/docs/rules/eol-last) for that also exists on ESLint, but a more generic tool for broader functionality would be more useful.
 
 ### Solution
-We wrote a script that validates the filenames of staged files, which is included in  [`common`](https://github.com/hollowverse/common).
+We wrote a tool that validates the filenames of staged files: [`validate-filenames`](https://github.com/hollowverse/validate-filenames).
