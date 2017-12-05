@@ -169,9 +169,9 @@ mutation {
 ```
 Now that you have an account, you can use it to perform queries that require a registered user.
 
-Unfortunately, GrapihQL playground is pretty basic and does not currently support sending custom HTTP headers to the API endpoint; which means you cannot send authenticated requests using GraphiQL. To test authorized requests, we recommend using an alternative, more advanced GraphQL tool, like [GraphQL Playground](https://github.com/graphcool/graphql-playground) from Graphcool.
+The built-in GrapihQL playground is very basic and does not currently support sending custom HTTP headers to the API endpoint, which means you cannot send authenticated requests using GraphiQL. To test authorized requests, we recommend using an alternative, more advanced GraphQL tool, like [GraphQL Playground](https://github.com/graphcool/graphql-playground) from Graphcool.
 
-Test that it works by viewing your account details:
+After installing GraphQL Playground, you can test that authenticated requests work by setting the `Authorization` and performing the following query to view your account details:
 
 ```graphql
 {
