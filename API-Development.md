@@ -169,11 +169,7 @@ mutation {
 ```
 Now that you have an account, you can use it to perform queries that require a registered user.
 
-The GraphiQL server is already configured to read the environment variable `FB_ACCESS_TOKEN` in development and pass it to the GraphQL endpoint. You just need to run:
-
-```
-FB_ACCESS_TOKEN='<access_token>' yarn dev
-```
+Unfortunately, GrapihQL playground is pretty basic and does not currently support sending custom HTTP headers to the API endpoint; which means you cannot send authenticated requests using GraphiQL. To test authorized requests, we recommend using an alternative, more advanced GraphQL tool, like [GraphQL Playground](https://github.com/graphcool/graphql-playground) from Graphcool.
 
 Test that it works by viewing your account details:
 
