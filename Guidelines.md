@@ -36,9 +36,9 @@ const PUBLIC_PATH = path.resolve(
 );
 ```
 
-#### snake-case
+#### kebab-case
 
-Use snake-case for everything else that can be snake-cased, like URLs, repository names, and Discord channels, but not folder and file names.
+Use kebab-case for everything else that can be kebab-cased, like URLs, repository names, and Discord channels, but not folder and file names.
 
 ## Guidelines
 
