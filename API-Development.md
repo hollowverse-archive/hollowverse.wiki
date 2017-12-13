@@ -5,7 +5,7 @@ To get started with the development of the API, you should familiarize yourself 
 * [Queries and Mutations](http://graphql.org/learn/queries/)
 * [Schemas & Types](http://graphql.org/learn/schema/)
 
-After getting familiar with the basics, head over to the [GraphiQL interactive playground for the Hollowverse API](https://api.hollowverse.com/graphiql). Try performing a couple of queries and check the results. GraphiQL will help you with automatic completion, comments and documentation.
+After getting familiar with the basics, head over to the [GraphQL interactive playground for the Hollowverse API](https://api.hollowverse.com/playground). Try performing a couple of queries and check the results. The playground will help you with automatic completion, comments and documentation.
 
 ## Making changes to the API code
 
@@ -32,7 +32,7 @@ On first run:
 This may take a few minutes. You can monitor the logs in the terminal window to see when it is finished. The API server will run in watch mode, so any changes to the database or server code will restart the server and any changes to the GraphQL schema files will regenerate the corresponding TypeScript type definitions.
 
 * The API endpoint is at http://localhost:8080/graphql
-* The GraphiQL interactive API client is at http://localhost:8080/graphiql
+* The GraphQL interactive API client is at http://localhost:8080/playground
 
 For the best development experience, we recommend using a code editor with support for language server protocol and a compatible extension for GraphQL. One such editor is [Visual Studio Code](https://code.visualstudio.com) with [the GraphQL for VS Code extension](https://marketplace.visualstudio.com/items?itemName=kumar-harsh.graphql-for-vscode). The repository is already configured for this extension. Once installed, you will get syntax highlighting, comments, auto completion, jump to definition, validation and linting inside GraphQL files.
 
@@ -157,7 +157,7 @@ If you do not have access to the Hollowverse application on Facebook, you can [c
 
 There must be a file named `facebookApp.json` in the `secrets` folder during development which contains the Facebook app credentials. The structure of this file is described in [`src/typings/facebookApp.json.d.ts`](https://github.com/hollowverse/api/blob/master/src/typings/facebookApp.json.d.ts).
 
-After obtaining the access token, you can create your account on the development instance of the database by running the following mutation in your local GraphiQL:
+After obtaining the access token, you can create your account on the development instance of the database by running the following mutation in your local GraphQL Playground:
 
 ```graphql
 mutation {
@@ -169,9 +169,7 @@ mutation {
 ```
 Now that you have an account, you can use it to perform queries that require a registered user.
 
-The built-in GrapihQL playground is very basic and does not currently support sending custom HTTP headers to the API endpoint, which means you cannot send authenticated requests using GraphiQL. To test authorized requests, we recommend using an alternative, more advanced GraphQL tool, like [GraphQL Playground](https://github.com/graphcool/graphql-playground) from Graphcool.
-
-After installing GraphQL Playground, you can test that authenticated requests work by setting the `Authorization` and performing the following query to view your account details:
+You can test that authenticated requests work by setting the `Authorization` in GraphQL Playground and performing the following query to view your account details:
 
 ```graphql
 {
