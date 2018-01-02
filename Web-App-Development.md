@@ -10,18 +10,20 @@ To get started with the development:
      mkdir -p ./hollowverse
      git clone <url to your fork> ./hollowverse/hollowverse
     ```
-3. You will also need a local instance of our API, which can be set up by following [the API development guide](https://github.com/hollowverse/hollowverse/wiki/API-Development).
+3. _(Optional)_ You can also set up a local instance of our API, which can be set up by following [the API development guide](https://github.com/hollowverse/hollowverse/wiki/API-Development).
 4. Switch to the cloned repository:
     
     ```
     cd ./hollowverse/hollowverse
     ```
 5. Bring up the Docker Compose service:
-    * if you have set up a local API instance with the default ports:
+    * if you have not set up a local API instance:
       
       ```
       docker-compose up --build
       ```
+      
+      Keep in mind that due to [CORS restrictions](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing), the web app running on you `localhost` cannot access the API on `https://api.hollowverse.com/graphql`. This means that pages that require data from the API will fail to load. This can be bypassed using [a browser extension](https://chrome.google.com/webstore/detail/nlfbmbojpeacfghkpbjhddihlkkiljbi). Make sure to whitelist `https://api.hollowverse.com/graphql` in the extension settings.
       
     * if you have set up a local API instance, let's say on port 8080, you can use it like this:
       
