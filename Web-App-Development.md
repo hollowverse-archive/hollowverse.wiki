@@ -23,10 +23,10 @@ To get started with the development:
       docker-compose up --build
       ```
       
-    * if you have set up a local API instance with custom ports:
+    * if you have set up a local API instance, let's say on port 8080, you can use it like this:
       
       ```
-      API_PORT=<custom API port> docker-compose up --build
+      API_ENDPOINT=http://localhost:8080/graphql docker-compose up --build
       ```
 
 When the Docker container is started, all the required Node.js dependencies are installed inside the container, and an instance of [Webpack development server](https://webpack.js.org/configuration/dev-server/) will start inside the container. The server is exposed to the host operating system on port 8081, so you can access it from your browser on http://localhost:8081.
