@@ -40,27 +40,23 @@ Webpack is configured to reload any changes you make to the code automatically s
 A production version of the project can be produced by running the following commands:
 
 ```
-docker container ls # Get the name or ID of `hollowverse_website`
+docker container ls # Get the name or ID of `hollowverse_web_app`
 docker exec -i -t <container name or ID> /bin/sh
-yarn client/build
+yarn build
 ```
 
-This outputs all production assets to the `client/dist` directory in the project's root. Note that building for a production environment may take some time as this configuration instructs Webpack to perform linting, type checking, code splitting, minification and other optimizations.
+This outputs all production assets to the `dist` directory in the project's root. Note that building for a production environment may take some time as this configuration performs linting, type checking, code splitting, minification and other optimizations.
 
 ### Build flags
 Build flags are provided to test the project with different configurations or to temporarily disable some checks in order to debug the code. These build flags can be toggled by prefixing the commands above:
 
-* `NO_PERF_CHECKS=1`: disables the size limits enforced on produced Webpack assets. The limits are only enforced in production.
-* `NO_LINT=1`: disables TSLint and ESLint in production. Because IDEs usually provide this functionality and it is expected that you fix linting issues as your are writing code, linting issues do not cause build failures in development.
 * `REACT=1`: Under the hood, Webpack replaces any imports of `react` with `preact`. Preact is much smaller in size compared to React and provides a compatibility layer so this process should be completely transparent. Unless there is a good reason, you should not enable this flag in production.
 
 ### Analyzing the production bundle
-If you need to analyze the dependency graph of the codebase or visualize the content of production bundles, you can produce a Webpack stats file by running the following command:
+If you need to analyze the dependency graph of the codebase or visualize the content and size of production bundles, you can use the following command:
 
 ```
 docker container ls # Get the name or ID of `hollowverse_website`
 docker exec -i -t <container name or ID> /bin/sh
-yarn client/stats
+yarn app/analyze
 ```
-
-This will build the project in production mode but will not produce any assets. Instead, a `stats.json` file is written to the root directory which can be viewed in [Webpack Visualizer](https://chrisbateman.github.io/webpack-visualizer/). For convenience, performance limits are disabled for this command.
