@@ -23,8 +23,6 @@ To get started with the development:
       docker-compose up --build
       ```
       
-      Keep in mind that due to [CORS restrictions](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing), the web app running on you `localhost` cannot access the API on `https://api.hollowverse.com/graphql`. This means that pages that require data from the API will fail to load. This can be bypassed using [a browser extension](https://chrome.google.com/webstore/detail/nlfbmbojpeacfghkpbjhddihlkkiljbi). Make sure to whitelist `https://api.hollowverse.com/graphql` in the extension settings.
-      
     * if you have set up a local API instance, let's say on port 8080, you can use it like this:
       
       ```
