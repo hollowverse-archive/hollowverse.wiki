@@ -18,5 +18,5 @@ Now that you are familiar with the contribution workflow for Hollowverse, you ar
 
 Follow the guides to get started with the development of the web app and API:
 
-* [Web App Development](../Web-App-Development)
-* [API Development](../API-Development)
+* [Web App Development](./Web-App-Development)
+* [API Development](./API-Development)
