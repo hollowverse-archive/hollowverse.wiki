@@ -13,3 +13,4 @@ This page contains a list of definitions and acronyms of terms we commonly use o
 |Server Side Rendering|SSR||
 |Google Analytics|GA||
 |SumoLogic|SL||
+|Compass of Malicious Brokenness|COMB|iOS Safari|
