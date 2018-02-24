@@ -45,11 +45,6 @@ yarn build
 
 This outputs all production assets to the `dist` directory in the project's root. Note that building for a production environment may take some time as this configuration performs linting, type checking, code splitting, minification and other optimizations.
 
-### Build flags
-Build flags are provided to test the project with different configurations or to temporarily disable some checks in order to debug the code. These build flags can be toggled by prefixing the commands above:
-
-* `REACT=1`: Under the hood, Webpack replaces any imports of `react` with `preact`. Preact is much smaller in size compared to React and provides a compatibility layer so this process should be completely transparent. Unless there is a good reason, you should not enable this flag in production.
-
 ### Analyzing the production bundle
 If you need to analyze the dependency graph of the codebase or visualize the content and size of production bundles, you can use the following command:
 
