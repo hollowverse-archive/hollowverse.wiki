@@ -2,6 +2,8 @@ This page contains a list of definitions and acronyms of terms we commonly use o
 
 |Term|Acronym|Meaning|
 |:---:|:---:|:---|
+|CloudFront|CF|
+|Uptime Robot|UR|
 |Aurora||Managed SQL database service offered by AWS|
 |Amazon Web Services|AWS|
 |Certificate Authority|CA|
