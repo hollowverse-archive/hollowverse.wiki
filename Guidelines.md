@@ -40,6 +40,10 @@ const PUBLIC_PATH = path.resolve(
 
 Use kebab-case for everything else that can be kebab-cased, like URLs, repository names, and Discord channels, but not folder and file names.
 
+### Naming micro-service functions
+
+Use verbs as the names for micro-service functions, such as AWS Lambda. For example, `assign-env` and `crop-face` instead of `env-assign` and `face-crop`.
+
 ## Guidelines
 
 ### UX guidelines
