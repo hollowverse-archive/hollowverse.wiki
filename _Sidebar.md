@@ -7,3 +7,4 @@
 6. [Managing Sensitive Data](Managing-Sensitive-Data)
 7. [Continuous Deployment](Continuous-Deployment)
 8. [Open Source Tools](Open-Source-Tools)
+9. [AWS Services](AWS-Services)
