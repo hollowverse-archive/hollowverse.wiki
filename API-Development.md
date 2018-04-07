@@ -9,6 +9,13 @@ After getting familiar with the basics, head over to the [GraphQL interactive pl
 
 ## Making changes to the API code
 
+First off, make sure you have the following tools installed:
+
+* [Node.js](https://nodejs.org/en/): runs JavaScript code.
+* [yarn](https://yarnpkg.com/en/): package manager for dependencies used in the codebase.
+* [Docker](https://www.docker.com/): we will use Docker to launch a development database.
+
+
 To start work on the API code, fork [hollowverse/api](https://github.com/hollowverse/api):
 
 ```
@@ -17,54 +24,43 @@ git clone <url to your fork> ./hollowverse/api
 cd ./hollowverse/api
 ```
 
-We use [Docker Compose](https://docs.docker.com/compose/install/) to isolate the development environment. Run the following command to start the API and database servers in development mode:
+Install the dependnecies:
 
 ```
-docker-compose up --build
+yarn
 ```
-On first run:
 
-* MySQL database is created and started
-* All the dependencies of the API server are installed
-* The API server is started on port 8080
-* The server is started with debugging enabled on port 9229
+Create a database instance using Docker:
+
+```
+docker run --network=host -p 3306 --name=hollowverse-db -e MYSQL_ROOT_PASSWORD=123456 -e MYSQL_DATABASE=hollowverse mysql
+```
+
+The database connection is exposed on the standard MySQL port (3306) so that it can be inspected with [MySQL Workbench](https://www.mysql.com/products/workbench/) or similar applications.
+
+Run the following command to start the API server in development mode:
+
+```
+yarn dev
+```
 
 This may take a few minutes. You can monitor the logs in the terminal window to see when it is finished. The API server will run in watch mode, so any changes to the database or server code will restart the server and any changes to the GraphQL schema files will regenerate the corresponding TypeScript type definitions.
-
-* The API endpoint is at http://localhost:8080/graphql
-* The GraphQL interactive API client is at http://localhost:8080/playground
 
 For the best development experience, we recommend using a code editor with support for language server protocol and a compatible extension for GraphQL. One such editor is [Visual Studio Code](https://code.visualstudio.com) with [the GraphQL for VS Code extension](https://marketplace.visualstudio.com/items?itemName=kumar-harsh.graphql-for-vscode). The repository is already configured for this extension. Once installed, you will get syntax highlighting, comments, auto completion, jump to definition, validation and linting inside GraphQL files.
 
 _Note: unlike the TypeScript language server, you will need to save your changes to GraphQL files before the language server is informed of the changes._
 
-If you'd like to customize the server and debugging ports, you can set `API_PORT` and `API_DEBUG_PORT` environment variables when running the command:
+If you'd like to customize the server port, you can set `PORT` environment variable when running the command:
 
 ```
-API_PORT=8888 API_DEBUG_PORT=9999 docker-compose up --build
+PORT=8888 API_DEBUG_PORT=9999 yarn dev
 ```
 
-To fill the database with randomly generated data, log in to the API container:
-
-```
-docker container exec -i -t <container name or ID> /bin/sh
-```
-
-Then execute the following command:
+To fill the database with randomly generated data, execute the following command:
 
 ```
 yarn database/mock
 ```
-
-The container name can be obtained by listing the running containers:
-
-```
-docker container ls
-```
-
-It is usually called `api_api_1`.
-
-The database connection is exposed on the standard MySQL port (3306) so that it can be inspected with [MySQL Workbench](https://www.mysql.com/products/workbench/) or similar applications.
 
 ## Working with the database
 The database layer resides in the [src/database](https://github.com/hollowverse/api/tree/master/src/database) directory. We use [TypeORM](https://github.com/typeorm/typeorm) to communicate with the database. The models (or entities as they are called in TypeORM terminology) are defined in the `entities` folder.
