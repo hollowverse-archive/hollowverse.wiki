@@ -1,45 +1,38 @@
 ## Setting up development environment
-
-We recommend using [Docker Compose](https://docs.docker.com/compose/) for most contributors. Docker Compose creates an isolated development environment with all the required dependencies. This repository is already configured to be used with Docker Compose.
-
-To get started with the development:
-
-1. [Install Docker Compose](https://docs.docker.com/compose/install/).
-2. Fork [hollowverse/hollowverse](https://github.com/hollowverse/hollowverse), and clone the fork to your machine:
+1. Fork [hollowverse/hollowverse](https://github.com/hollowverse/hollowverse), and clone the fork to your machine:
     ```
      mkdir -p ./hollowverse
      git clone <url to your fork> ./hollowverse/hollowverse
     ```
-3. _(Optional)_ You can also set up a local instance of our API, which can be set up by following [the API development guide](https://github.com/hollowverse/hollowverse/wiki/API-Development).
-4. Switch to the cloned repository:
+2. _(Optional)_ You can also set up a local instance of our API, which can be set up by following [the API development guide](https://github.com/hollowverse/hollowverse/wiki/API-Development).
+3. Switch to the cloned repository:
     
     ```
     cd ./hollowverse/hollowverse
     ```
-5. Bring up the Docker Compose service:
-    * if you have not set up a local API instance:
-      
-      ```
-      docker-compose up --build
-      ```
-      
-    * if you have set up a local API instance, let's say on port 8080, you can use it like this:
-      
-      ```
-      API_ENDPOINT=http://localhost:8080/graphql docker-compose up --build
-      ```
+4. Install dependencies:
+    ```
+    yarn
+    ```
+5. Start the development server:
+   ```
+   yarn dev
+   ```
 
-When the Docker container is started, all the required Node.js dependencies are installed inside the container, and an instance of [Webpack development server](https://webpack.js.org/configuration/dev-server/) will start inside the container. The server is exposed to the host operating system on port 3001, so you can access it from your browser on http://localhost:3001.
-You can also customize the web app port by setting the `APP_SERVER_PORT` environment variable when starting the Docker Compose service.
+   By default, the development server uses [the public API](https://api.hollowverse.com/graphql). If want to run the development server against a local API instance, you can do so by setting the `API_ENDPOINT` variable before running the server:
+   ```
+   API_ENDPOINT=http://localhost:8080/graphql yarn dev
+   ```
+
+An instance of [Webpack development server](https://webpack.js.org/configuration/dev-server/) will start. The server is exposed on port 3001, so you can access it from your browser on http://localhost:3001.
+You can also customize the web app port by setting the `PORT` environment variable when starting the server.
 
 Webpack is configured to reload any changes you make to the code automatically so you don't have to reload the page in your browser to see the changes.
 
 ### Building a production version
-A production version of the project can be produced by running the following commands:
+A production version of the project can be produced by running the following command:
 
 ```
-docker container ls # Get the name or ID of `hollowverse_web_app`
-docker exec -i -t <container name or ID> /bin/sh
 yarn build
 ```
 
@@ -49,7 +42,5 @@ This outputs all production assets to the `dist` directory in the project's root
 If you need to analyze the dependency graph of the codebase or visualize the content and size of production bundles, you can use the following command:
 
 ```
-docker container ls # Get the name or ID of `hollowverse_website`
-docker exec -i -t <container name or ID> /bin/sh
 yarn app/analyze
 ```
