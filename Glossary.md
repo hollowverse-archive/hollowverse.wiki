@@ -2,6 +2,7 @@ This page contains a list of definitions and acronyms of terms we commonly use o
 
 |Term|Acronym|Meaning|
 |:---:|:---:|:---|
+|Hollowverse|HV|
 |semantic-release|SR|https://github.com/semantic-release
 |CloudFront|CF|
 |Uptime Robot|UR|
