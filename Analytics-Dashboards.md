@@ -2,7 +2,7 @@
 
 ## Count of users, pageviews, and pages per session
 
-[This dashboard](https://datastudio.google.com/reporting/1sg9ER2pF74eQv0GOLjPLYA5xbSc24eiG/page/1M) shows the count of Hollowverse users, pageviews, and pages per session for yesterday, last 7 days, and last 30 days.
+[This dashboard](https://datastudio.google.com/reporting/1sg9ER2pF74eQv0GOLjPLYA5xbSc24eiG/page/1M) shows the count of users, pageviews, and pages per session for yesterday, last 7 days, and last 30 days on the new and legacy Hollowverse.
 
 # Private
 
