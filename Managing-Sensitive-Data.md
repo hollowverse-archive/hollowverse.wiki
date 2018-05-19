@@ -1,4 +1,4 @@
-Many of the services in the [Hollowverse architecture](https://github.com/hollowverse/architecture) require access to some sensitive data that cannot be exposed publicly (things like database passwords, private keys, API tokens and secret URLs).
+Many of the services in the [Hollowverse architecture](https://github.com/hollowverse/architecture#readme) require access to some sensitive data that cannot be exposed publicly (things like database passwords, private keys, API tokens and secret URLs).
 
 We store these secrets in [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/), which is a safe, centralized store for different types of sensitive data. A service in Hollowverse will usually fetch the secrets it needs from Secrets Manager on startup and store them in memory.
 
