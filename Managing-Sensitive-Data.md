@@ -2,7 +2,7 @@ Many of the services in the [Hollowverse architecture](https://github.com/hollow
 
 We store these secrets in [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/), which is a safe, centralized store for different types of sensitive data. A service in Hollowverse will usually fetch the secrets it needs from Secrets Manager on startup and store them in memory.
 
-Restricting a certain service access to only the secrets it needs is [a good practice security-wise](https://en.wikipedia.org/wiki/Principle_of_least_privilege).
+Restricting a certain service's access to only the secrets it needs is [a good practice security-wise](https://en.wikipedia.org/wiki/Principle_of_least_privilege).
 
 The integration between AWS Secrets Manager and AWS IAM service makes it easy to restrict the service access to specific secrets by limiting the list of resources that service can access in the [IAM role policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html).
 
