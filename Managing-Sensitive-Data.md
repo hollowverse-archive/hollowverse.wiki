@@ -4,7 +4,7 @@ We store these secrets in [AWS Secrets Manager](https://aws.amazon.com/secrets-m
 
 Restricting a certain service's access to only the secrets it needs is [a good practice security-wise](https://en.wikipedia.org/wiki/Principle_of_least_privilege).
 
-The integration between AWS Secrets Manager and AWS IAM service makes it easy to restrict the service access to specific secrets by limiting the list of resources that service can access in the [IAM role policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html).
+The integration between AWS Secrets Manager and [AWS IAM service](https://aws.amazon.com/iam/) makes it easy to restrict the service access to specific secrets by limiting the list of resources that service can access in the [IAM role policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html).
 
 This policy is defined in the Serverless framework configuration file, `serverless.yml`, of each repository in the Hollowverse organization.
 
