@@ -1,34 +1,15 @@
-# Encrypted Secrets
+Many of the services in the [Hollowverse architecture](https://github.com/hollowverse/architecture) require access to some sensitive data that cannot be exposed publicly (things like database passwords, private keys, API tokens and secret URLs).
 
-The repositories in the Hollowverse organization contain several encrypted files that contain sensitive data (private keys, JWT tokens, secret URLs) used for authenticating to various services used by Hollowverse. These files should be decrypted on the CI before deploying the project to Google Cloud Platform. The encryption passwords for each file are stored as secure environment variables in Travis settings.
+We store these secrets in [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/), which is a safe, centralized store for different types of sensitive data. A service in Hollowverse will usually fetch the secrets it needs from Secrets Manager on startup and store them in memory.
 
-Most of the encrypted files are JSON files. The structure of each file is usually defined in the corresponding repository next to the file as a TypeScript definition file.
+Restricting a certain service access to only the secrets it needs is [a good practice security-wise](https://en.wikipedia.org/wiki/Principle_of_least_privilege).
 
-## How to add or update an encrypted file
-The encrypted files should be replaced with new ones when needed.
+The integration between AWS Secrets Manager and AWS IAM service makes it easy to restrict the service access to specific secrets by limiting the list of resources that service can access in the [IAM role policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html).
 
-To replace or add a new encrypted secret, place the unencrypted secret file in the `secrets` folder of the respective repository and use OpenSSL to encrypt the file:
+This policy is defined in the Serverless framework configuration file, `serverless.yml`, of each repository in the Hollowverse organization.
 
-1. Generate a long, random password or passphrase, preferably using a password manager.
-2. The following command will encrypt the file `sumo.json`, the encrypted output will be saved to `sumo.json.enc`, encoded in base64 (replace <password> with the value generated in the previous step):
-    ```
-    openssl aes-256-cbc -pass pass:'<password>' -in ./sumo.json -out sumo.json.enc -base64
-    ```
-    .
-2. Save the password in Travis settings of your project as a secure variable. Let's assume it is saved as `ENC_PASS_SUMO`.
-3. Add the decryption command to your deploy environment, making sure to use the secure variables instead of exposing the password directly:
-    ```
-    openssl aes-256-cbc -in ./sumo.json.enc -out sumo.json -base64 -d -pass pass:"$ENC_PASS_SUMO"
-    ```
-    Since the password is stored as secure variables, Travis will make sure it is never displayed in the build logs. It will show up as `[secure]` instead of the actual value.
+For an example of an IAM role policy that lists the secrets required for a specific service, see [`serverlesss.yml`](https://github.com/hollowverse/track-performance/blob/99768457f442768dff73bdc1dfc243c6ea1c03e0/serverless.yml#L24) in [hollowverse/track-performance](https://github.com/hollowverse/track-performance).
 
-Repeat the previous steps every time you need to update a secret file.
+The secret names stored in AWS Secrets Manager follow a convention: each secret name must start with `<stage>/` where `<stage>` is usually either `production` or `development`. This creates a clear separation between the development and production environments and helps avoid any unintended access to secrets designated for production which could negatively impact the live production services.
 
-### Why we are not using Travis CLI to encrypt files
-A previous implementation used Travis CLI to do the encryption.
-
-Travis CLI has [a documented issue](https://github.com/travis-ci/travis.rb/issues/239) with multiple encrypted files: whenever a new file is encrypted, the key values of a previously encrypted file are overwritten, even if the files are unrelated. So this will cause the decryption of previously encrypted files to fail since the key values have changed.
-
-One [documented workaround](http://docs.travis-ci.com/user/encrypting-files/#Encrypting-multiple-files) is to create a zipped file containing all the files we wish to encrypt. But that means we will have to re-encrypt every sensitive file every time we update or add a single file. Which means we will need to keep the unencrypted files around on development machines to re-encrypt them later.
-
-We think it is better to have a separate encryption key for each file, because it allows us to add secrets without having to re-encrypt the previously encrypted files, which means we do not have to keep an encrypted copy of each secret on our machines. Once the values of each key are stored in Travis, we can safely remove the unencrypted copies.
+The helper functions `readAwsSecretStringForStage` and `readAwsSecretStringsForStage` provided by [`@hollowverse/utils`](https://github.com/hollowverse/utils) help enforce this convention. They also provide a way to pass an alternative value for local development workflows where the developer cannot access the secrets.
