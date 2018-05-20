@@ -7,4 +7,4 @@
 1. [Managing Sensitive Data](Managing-Sensitive-Data)
 1. [Continuous Deployment](Continuous-Deployment)
 1. [AWS Services](AWS-Services)
-1. [Analytics Dashboard](Analytics-Dashboards)
+1. [Analytics Dashboards](Analytics-Dashboards)
