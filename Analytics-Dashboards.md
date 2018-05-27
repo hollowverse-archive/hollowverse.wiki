@@ -1,11 +1,11 @@
 # Public
 
-## Count of users, pageviews, and other metrics
-
-[This dashboard](https://datastudio.google.com/reporting/1sg9ER2pF74eQv0GOLjPLYA5xbSc24eiG/page/1M) shows the count of users, pageviews, and other metrics for yesterday, last 7 days, and last 30 days on the new and legacy Hollowverse.
+* [Count of users, pageviews, and other metrics](https://datastudio.google.com/reporting/1sg9ER2pF74eQv0GOLjPLYA5xbSc24eiG/page/1M)
 
 # Private
 
-For a combination of security and current technical limitations, these reports require Hollowverse member authorization to be viewed.
+For a combination of security and current technical limitations, these dashboards require authorization to be viewed.
 
-We don't currently have any private reports, but we may add in the future.
+* [Main Dashboard](https://prd-p-kwnk36xd58jf.cloud.splunk.com/en-US/app/search/main_dashboard)
+* [Performance Dashboard](https://prd-p-kwnk36xd58jf.cloud.splunk.com/en-US/app/search/performance_dashboard)
+* [Error Dashboard](https://prd-p-kwnk36xd58jf.cloud.splunk.com/en-US/app/search/error_dashboard)
