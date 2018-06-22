@@ -11,7 +11,7 @@ Having compute and storage resources defined as code makes it easy to:
 
 * inspect and understand how everything is wired up by just reading the code
 * make updates to infrastructure by simply updating the code
-* rollback undesired changes to the infrastructure by checking out an older version of the infrastructure (provided that a version control system like git is used for this)
+* rollback undesired changes to the infrastructure by checking out an older version of the code (provided that a version control system like git is used for this)
 
 In Hollowverse, the code that manages the infrastructure can be split into two groups:
 
