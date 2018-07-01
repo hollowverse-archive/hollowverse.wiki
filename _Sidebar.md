@@ -1,4 +1,3 @@
-## Contribution Guides
 1. [Infrastructure Overview](Infrastructure-Overview)
 1. [Contribution Workflow](Contribution-Workflow)
 1. [Guidelines](Guidelines)
