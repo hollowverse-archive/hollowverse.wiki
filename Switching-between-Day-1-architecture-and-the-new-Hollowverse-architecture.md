@@ -11,7 +11,8 @@ Instructions on this page assume you have write access to the repositories in th
 
     c. `hollowverse/track-performance` using `NODE_ENV=production yarn sls deploy --stage production`.
   
-  Alternatively, you can trigger the deployments from the respective Travis CI pages (assuming you have write access to these repos).
+    Alternatively, you can trigger the deployments from the respective Travis CI pages (assuming you have write access to these repos).
+
 2. In the AWS web console, go to Route 53 and temporarily change the DNS record of `hollowverse.com` to point to the IP of `live.hollowverse.com` (the IP should be in the DNS record list). This is to avoid any downtime.
 3. Now go to CloudFront and de-associate _all the aliases_ in the CloudFront distribution whose origin is `live.hollowverse.com` except `static.legacy.hollowverse.com`. These aliases need to be de-associated before performing the next step.
 4. Deploy `hollowverse/route-request` using `NODE_ENV=production yarn sls deploy --stage production` or by triggering a new build from Travis.
