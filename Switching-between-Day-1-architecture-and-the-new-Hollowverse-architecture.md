@@ -20,7 +20,7 @@ Instructions on this page assume you have write access to the repositories in th
   1. Run `terraform init`
   2. When asked for the bucket name, use `hollowverse-terraform-state-production`.
   3. Run `terraform apply`.
-  4. When asked for inputs, use the following:
+  4. When asked for variable values, use the following:
      * for `stage`, use `production`
      * for `public_ssh_key`, use the value of `id_rsa.pub` stored in our secrets repository on GitHub.
      * for `db_password`, use the value stored in our secrets repository too
@@ -30,3 +30,28 @@ Instructions on this page assume you have write access to the repositories in th
 8. Point the DNS record to the new CloudFront distribution created by `route-request` whose origin is `static.legacy.hollowverse.com`.
 
 ## Going from the new architecture to Day 1 architecture
+1. In Route 53, temporarily change the DNS record of `hollowverse.com` to point to the IP of `live.hollowverse.com` (the IP should be in the DNS record list). This is to avoid any downtime.
+2. Go to CloudFront and choose the CloudFront distribution created by `route-request` whose origin is `static.legacy.hollowverse.com`.
+    * Remove all aliases of this distribution
+    * Disable logging
+3. Now go back to CloudFront main dashboard and the choose the CloudFront distribution whose origin is `live.hollowverse.com`. Add the following aliases:
+	* `hollowverse.com`
+    * `static.hollowverse.com`
+    * `www.hollowverse.com`
+    * `www.thehollowverse.com`
+    * `thehollowverse.com`
+4. Copy the CloudFront domain (e.g. `dryr01pq3kykt.cloudfront.net`) of that distribution and go to Route 53. Update the DNS record for `hollowverse.com` to be an alias for that URL.
+5. Go to S3 and _empty_ (but do not delete) the following buckets:
+    * `hollowverse-logs-production`
+    * `hollowverse-photos-processed-production`
+    * `hollowverse-photos-unprocessed-production`
+6. Clone `hollowverse/infrastructure`:
+    1. Re-apply [this commit](https://github.com/hollowverse/infrastructure/commit/953bb2f3d3151e1be94ecc0f4bc063b6a5f077ea).
+    2. Run `terraform init`
+    3. When asked for the bucket name, use `hollowverse-terraform-state-production`.
+    4. Run `terraform apply`.
+    6. When asked for the value of the `stage` variable, use `production`
+  
+    This will destroy almost all the infrastructure with the exception of the VPC which is required because the legacy website instance is in that VPC.
+5. Clone `hollowverse/track-performance`, `hollowverse/route-request`, `hollowverse/process-image`, `hollowverse/api` and run `yarn sls remove --stage production` in each repository.
+6. Clone `hollowverse/hollowverse` and run `yarn sls remove --stage master` and `yarn sls remove --stage beta`.
