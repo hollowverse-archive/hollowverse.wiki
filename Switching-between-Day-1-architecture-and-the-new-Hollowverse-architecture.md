@@ -22,7 +22,7 @@ Instructions on this page assume you have write access to the repositories in th
   3. Run `terraform apply`.
   4. When asked for variable values, use the following:
      * for `stage`, use `production`
-     * for `public_ssh_key`, use the value of `id_rsa.pub` stored in our secrets repository on GitHub.
+     * for `public_ssh_key`, use the contents of `id_rsa.pub` stored in our secrets repository on GitHub.
      * for `db_password`, use the value stored in our secrets repository too
   5. Review the changes and type `yes` to start applying the changes.
 6. After the new infrastructure is up, deploy `hollowverse/api` using using `NODE_ENV=production yarn sls deploy --stage production` or by triggering a new build from Travis.
