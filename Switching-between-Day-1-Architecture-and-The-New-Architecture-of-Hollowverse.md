@@ -1,6 +1,7 @@
 Instructions on this page assume you have write access to the repositories in the Hollowverse organization on GitHub as well as administrator access in AWS.
 
-## Going from Day 1 architecture to the new architecture
+## Going from Day 1 Architecture to The New Architecture
+
 1. Deploy the following CloudFormation stacks using the Serverless framework:
 
     a. `hollowverse/hollowverse` (both `beta` and `master` branches):
@@ -30,7 +31,8 @@ Instructions on this page assume you have write access to the repositories in th
 7. After the API is up, revert [this commit](https://github.com/hollowverse/hollowverse/commit/287b603b7d349a66920d73a0f674044b5472bc01) and redeploy `master` and `beta`.
 8. Point the DNS record to the new CloudFront distribution created by `route-request` whose origin is `static.legacy.hollowverse.com`.
 
-## Going from the new architecture to Day 1 architecture
+## Going from The New Architecture to Day 1 Architecture
+
 1. In Route 53, temporarily change the DNS record of `hollowverse.com` to point to the IP of `live.hollowverse.com` (the IP should be in the DNS record list). This is to avoid any downtime.
 2. Go to CloudFront and choose the CloudFront distribution created by `route-request` whose origin is `static.legacy.hollowverse.com`.
     * Remove all aliases of this distribution
