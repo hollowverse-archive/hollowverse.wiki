@@ -48,6 +48,7 @@ Instructions on this page assume you have write access to the repositories in th
     * `hollowverse-logs-production`
     * `hollowverse-photos-processed-production`
     * `hollowverse-photos-unprocessed-production`
+    * `track-performance-production`
 6. Clone `hollowverse/infrastructure`:
     1. Re-apply [this commit](https://github.com/hollowverse/infrastructure/commit/953bb2f3d3151e1be94ecc0f4bc063b6a5f077ea).
     2. Run `terraform init`
