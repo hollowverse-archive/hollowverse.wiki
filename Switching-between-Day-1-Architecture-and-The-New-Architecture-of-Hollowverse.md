@@ -4,13 +4,9 @@ Instructions on this page assume you have write access to the repositories in th
 
 1. Deploy the following CloudFormation stacks using the Serverless framework:
 
-    a. `hollowverse/hollowverse` (both `beta` and `master` branches):
-	  1. Checkout the `master` branch and perform `BRANCH=master NODE_ENV=production yarn sls deploy --stage master`.
-	  2. Checkout the `beta` branch and perform `BRANCH=beta NODE_ENV=production yarn sls deploy --stage beta`.
+    a. `hollowverse/process-image` using `NODE_ENV=production yarn sls deploy --stage production`.
 
-    b. `hollowverse/process-image` using `NODE_ENV=production yarn sls deploy --stage production`
-
-    c. `hollowverse/track-performance` using `NODE_ENV=production yarn sls deploy --stage production`.
+    b. `hollowverse/track-performance` using `NODE_ENV=production yarn sls deploy --stage production`.
   
     Alternatively, you can trigger the deployments from the respective Travis CI pages (assuming you have write access to these repos).
 
@@ -28,7 +24,14 @@ Instructions on this page assume you have write access to the repositories in th
        * for `db_password`, use the value stored in our secrets repository too
     6. Review the changes and type `yes` to start applying the changes.
 6. After the new infrastructure is up, deploy `hollowverse/api` using using `NODE_ENV=production yarn sls deploy --stage production` or by triggering a new build from Travis.
-7. After the API is up, revert [this commit](https://github.com/hollowverse/hollowverse/commit/287b603b7d349a66920d73a0f674044b5472bc01) and redeploy `master` and `beta`.
+7. After the API is up, revert [this commit](https://github.com/hollowverse/hollowverse/commit/287b603b7d349a66920d73a0f674044b5472bc01) and deploy `hollowverse/hollowverse` (both `master` and `beta` branches):
+
+	  a. Checkout the `master` branch and perform `BRANCH=master NODE_ENV=production yarn sls deploy --stage master`.
+
+	  b. Checkout the `beta` branch and perform `BRANCH=beta NODE_ENV=production yarn sls deploy --stage beta`.
+  
+    Alternatively, you can trigger the deployments from the respective Travis CI pages (assuming you have write access to these repos).
+
 8. Point the DNS record to the new CloudFront distribution created by `route-request` whose origin is `static.legacy.hollowverse.com`.
 
 ## Going from The New Architecture to Day 1 Architecture
