@@ -49,7 +49,7 @@ Instructions on this page assume you have write access to the repositories in th
     * `www.hollowverse.com`
     * `www.thehollowverse.com`
     * `thehollowverse.com`
-4. Copy the CloudFront domain (e.g. `dryr01pq3kykt.cloudfront.net`) of that distribution and go to Route 53. Update the DNS record for `hollowverse.com` to be an alias for that URL.
+4. Copy the CloudFront domain (e.g. `dryr01pq3kykt.cloudfront.net`) of that distribution and go to Route 53. Update the DNS record for `hollowverse.com` to be an alias for that domain.
 5. Go to S3 and _empty_ (but do not delete) the following buckets:
     * `hollowverse-logs-production`
     * `hollowverse-photos-processed-production`
