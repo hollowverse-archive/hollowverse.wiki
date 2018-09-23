@@ -26,7 +26,7 @@ Instructions on this page assume you have write access to the repositories in th
 6. After the new infrastructure is up, clone the API repository, `hollowverse/api` and perform the following steps:
     * In `serverless.yml`, update the value of `custom.vpnConfig.production.securityGroupIds` to be the security group ID that is returned from running `terraform output database_access_security_group` in the `hollowverse/infrastructure`.
     * Run `NODE_ENV=production yarn sls deploy --stage production`.
-7. Update or add the DNS record for the `api.hollowverse.com` to be an alias for the domain of the new CloudFront distribution whose origin is `api-apigw-production.hollowverse.com`.
+7. Update or add the DNS record for the `api.hollowverse.com` to be an alias for `api-apigw-production.hollowverse.com`.
 8. After the API is up, revert [this commit](https://github.com/hollowverse/hollowverse/commit/287b603b7d349a66920d73a0f674044b5472bc01) and deploy `hollowverse/hollowverse` (both `master` and `beta` branches):
 
 	  a. Checkout the `master` branch, revert the commit, and perform `BRANCH=master NODE_ENV=production yarn sls deploy --stage master`.
