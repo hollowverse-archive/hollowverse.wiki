@@ -36,6 +36,7 @@ Instructions on this page assume you have write access to the repositories in th
     Alternatively, you can trigger the deployments from the respective Travis CI pages (assuming you have write access to these repos).
 
 9. Point the DNS record of `hollowverse.com` and `static.hollowverse.com` to the new CloudFront distribution created by `route-request` whose origin is `static.legacy.hollowverse.com`.
+10. Copy the images in https://github.com/hollowverse-archive/scraper/tree/master/output/images to the S3 bucket named `hollowverse-photos-unprocessed-production`. It's recommended that the files are uploaded in batches of ~100 images and that you wait a few minutes between each batch to avoid hitting the rate limits of Cloudinary, which is the service that we use to crop the photos when they are uploaded.
 
 ## Going from The New Architecture to Day 1 Architecture
 
