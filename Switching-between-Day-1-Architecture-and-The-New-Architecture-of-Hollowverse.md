@@ -26,9 +26,9 @@ Instructions on this page assume you have write access to the repositories in th
 6. After the new infrastructure is up, deploy `hollowverse/api` using using `NODE_ENV=production yarn sls deploy --stage production` or by triggering a new build from Travis.
 7. After the API is up, revert [this commit](https://github.com/hollowverse/hollowverse/commit/287b603b7d349a66920d73a0f674044b5472bc01) and deploy `hollowverse/hollowverse` (both `master` and `beta` branches):
 
-	  a. Checkout the `master` branch and perform `BRANCH=master NODE_ENV=production yarn sls deploy --stage master`.
+	  a. Checkout the `master` branch, revert the commit, and perform `BRANCH=master NODE_ENV=production yarn sls deploy --stage master`.
 
-	  b. Checkout the `beta` branch and perform `BRANCH=beta NODE_ENV=production yarn sls deploy --stage beta`.
+	  b. Checkout the `beta` branch, revert the commit, and perform `BRANCH=beta NODE_ENV=production yarn sls deploy --stage beta`.
   
     Alternatively, you can trigger the deployments from the respective Travis CI pages (assuming you have write access to these repos).
 
