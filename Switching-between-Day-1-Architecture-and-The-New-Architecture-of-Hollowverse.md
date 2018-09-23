@@ -23,7 +23,9 @@ Instructions on this page assume you have write access to the repositories in th
        * for `public_ssh_key`, use the contents of `id_rsa.pub` stored in our secrets repository on GitHub.
        * for `db_password`, use the value stored in our secrets repository too
     6. Review the changes and type `yes` to start applying the changes.
-6. After the new infrastructure is up, deploy `hollowverse/api` using using `NODE_ENV=production yarn sls deploy --stage production` or by triggering a new build from Travis.
+6. After the new infrastructure is up, clone the API repository, `hollowverse/api` and perform the following steps:
+    * In `serverless.yml`, update the value of `custom.vpnConfig.production.securityGroupIds` to be the security group ID that is returned from running `terraform output database_access_security_group` in the `hollowverse/infrastructure`.
+    * Run `NODE_ENV=production yarn sls deploy --stage production` or by triggering a new build from Travis.
 7. After the API is up, revert [this commit](https://github.com/hollowverse/hollowverse/commit/287b603b7d349a66920d73a0f674044b5472bc01) and deploy `hollowverse/hollowverse` (both `master` and `beta` branches):
 
 	  a. Checkout the `master` branch, revert the commit, and perform `BRANCH=master NODE_ENV=production yarn sls deploy --stage master`.
