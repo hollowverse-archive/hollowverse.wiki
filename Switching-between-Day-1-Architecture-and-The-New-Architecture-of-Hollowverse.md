@@ -5,8 +5,8 @@ Instructions on this page assume you have write access to the repositories in th
 1. Deploy the following CloudFormation stacks using the Serverless framework:
 
     a. `hollowverse/hollowverse` (both `beta` and `master` branches):
-	  1. Checkout the `master` branch and perform `NODE_ENV=production yarn sls deploy --stage master`.
-	  2. Checkout the `beta` branch and perform `NODE_ENV=production yarn sls deploy --stage beta`.
+	  1. Checkout the `master` branch and perform `BRANCH=master NODE_ENV=production yarn sls deploy --stage master`.
+	  2. Checkout the `beta` branch and perform `BRANCH=beta NODE_ENV=production yarn sls deploy --stage beta`.
 
     b. `hollowverse/process-image` using `NODE_ENV=production yarn sls deploy --stage production`
 
