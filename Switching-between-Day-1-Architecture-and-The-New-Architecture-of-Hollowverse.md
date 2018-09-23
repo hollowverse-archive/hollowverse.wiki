@@ -35,7 +35,7 @@ Instructions on this page assume you have write access to the repositories in th
   
     Alternatively, you can trigger the deployments from the respective Travis CI pages (assuming you have write access to these repos).
 
-9. Point the DNS record of `hollowverse.com` to the new CloudFront distribution created by `route-request` whose origin is `static.legacy.hollowverse.com`.
+9. Point the DNS record of `hollowverse.com` and `static.hollowverse.com` to the new CloudFront distribution created by `route-request` whose origin is `static.legacy.hollowverse.com`.
 
 ## Going from The New Architecture to Day 1 Architecture
 
