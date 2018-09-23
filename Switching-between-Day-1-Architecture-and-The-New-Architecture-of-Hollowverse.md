@@ -26,8 +26,8 @@ Instructions on this page assume you have write access to the repositories in th
 6. After the new infrastructure is up, clone the API repository, `hollowverse/api` and perform the following steps:
     * In `serverless.yml`, update the value of `custom.vpnConfig.production.securityGroupIds` to be the security group ID that is returned from running `terraform output database_access_security_group` in the `hollowverse/infrastructure`.
     * Run `NODE_ENV=production yarn sls deploy --stage production`.
-
-7. After the API is up, revert [this commit](https://github.com/hollowverse/hollowverse/commit/287b603b7d349a66920d73a0f674044b5472bc01) and deploy `hollowverse/hollowverse` (both `master` and `beta` branches):
+7. Update or add the DNS record for the `api.hollowverse.com` to be an alias for the domain of the new CloudFront distribution whose origin is `api-apigw-production.hollowverse.com`.
+8. After the API is up, revert [this commit](https://github.com/hollowverse/hollowverse/commit/287b603b7d349a66920d73a0f674044b5472bc01) and deploy `hollowverse/hollowverse` (both `master` and `beta` branches):
 
 	  a. Checkout the `master` branch, revert the commit, and perform `BRANCH=master NODE_ENV=production yarn sls deploy --stage master`.
 
@@ -35,7 +35,7 @@ Instructions on this page assume you have write access to the repositories in th
   
     Alternatively, you can trigger the deployments from the respective Travis CI pages (assuming you have write access to these repos).
 
-8. Point the DNS record to the new CloudFront distribution created by `route-request` whose origin is `static.legacy.hollowverse.com`.
+9. Point the DNS record to the new CloudFront distribution created by `route-request` whose origin is `static.legacy.hollowverse.com`.
 
 ## Going from The New Architecture to Day 1 Architecture
 
@@ -65,3 +65,4 @@ Instructions on this page assume you have write access to the repositories in th
     This will destroy almost all the infrastructure with the exception of the VPC which is required because the legacy website instance is in that VPC.
 5. Clone `hollowverse/track-performance`, `hollowverse/route-request`, `hollowverse/process-image`, `hollowverse/api` and run `yarn sls remove --stage production` in each repository.
 6. Clone `hollowverse/hollowverse` and run `yarn sls remove --stage master` and `yarn sls remove --stage beta`.
+7. Remove the DNS record for `api.hollowverse.com` in Route 53.
