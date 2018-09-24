@@ -46,6 +46,7 @@ Instructions on this page assume you have write access to the repositories in th
 2. Go to CloudFront and choose the CloudFront distribution created by `route-request` whose origin is `static.legacy.hollowverse.com`.
     * Remove all aliases of this distribution
     * Disable logging
+    * In the Behaviors tab, choose the default behavior and remove all the 3 Lambda@Edge functions associated with that behavior.
 3. Now go back to CloudFront main dashboard and the choose the CloudFront distribution whose origin is `live.hollowverse.com`. Add the following aliases:
 	* `hollowverse.com`
     * `static.hollowverse.com`
