@@ -1,5 +1,7 @@
 Instructions on this page assume you have write access to the repositories in the Hollowverse organization on GitHub as well as administrator access in AWS.
 
+**IMPORTANT: Make sure every step is complete before moving on to the next step. Do not perform any step if the AWS resources in the previous step are still being updated, created or removed.**
+
 ## Going from Day 1 Architecture to The New Architecture
 
 1. Deploy the following CloudFormation stacks using the Serverless framework:
@@ -40,7 +42,7 @@ Instructions on this page assume you have write access to the repositories in th
 
 ## Going from The New Architecture to Day 1 Architecture
 
-1. In Route 53, temporarily change the DNS record of `hollowverse.com` to point to the IP of `live.hollowverse.com` (the IP should be in the DNS record list). This is to avoid any downtime.
+1. In Route 53, temporarily change the DNS records of both `hollowverse.com` and `static.hollowverse.com` to point to the IP of `live.hollowverse.com` (the IP should be in the DNS record list). This is to avoid any downtime.
 2. Go to CloudFront and choose the CloudFront distribution created by `route-request` whose origin is `static.legacy.hollowverse.com`.
     * Remove all aliases of this distribution
     * Disable logging
